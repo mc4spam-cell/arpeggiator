@@ -20,7 +20,7 @@
     "play": "Lecture",
     "stop": "Stop",
     "export_midi": "Exporter MIDI",
-    "save_settings": "Sauvegarder",
+    "save_settings": "Enregistrer",
     "load_settings": "Charger",
     "load_settings_bad": "Fichier de paramètres invalide.",
     "add_chord": "+ Ajouter un accord",
