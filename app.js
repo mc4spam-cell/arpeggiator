@@ -175,6 +175,41 @@
     URL.revokeObjectURL(a.href);
   }
 
+  // --- Sauvegarde / chargement fichier ----------------------------------------
+
+  function exportSettings() {
+    const { playing, chordIdx, lastFreq, playCounter, ...persist } = state;
+    const blob = new Blob([JSON.stringify(persist, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "arpegiator-settings.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function importSettings(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const loaded = JSON.parse(reader.result);
+        if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.pattern) || !Array.isArray(loaded.chords)) {
+          alert(T("load_settings_bad"));
+          return;
+        }
+        // Ne remplace que les champs persistés ; `playing`, `chordIdx`, etc. restent intacts.
+        const { playing, chordIdx, lastFreq, playCounter, ...rest } = loaded;
+        Object.assign(state, rest);
+        restoreUI();
+        buildGrid();
+        renderChordList();
+        renderChordNotes();
+        if (master) master.gain.value = state.volume;
+        save();
+      } catch (_) { alert(T("load_settings_bad")); }
+    };
+    reader.readAsText(file);
+  }
+
   // --- UI : grille de pas -----------------------------------------------------
 
   const grid = document.getElementById("steps-grid");
@@ -529,6 +564,14 @@
     });
     document.getElementById("exportMidi").addEventListener("click", exportMidi);
     document.getElementById("meter").addEventListener("change", applyMeter);
+    document.getElementById("saveSettings").addEventListener("click", exportSettings);
+    const fileInput = document.getElementById("loadSettingsFile");
+    document.getElementById("loadSettings").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) importSettings(f);
+      e.target.value = ""; // permettre de recharger le même fichier
+    });
   }
 
   // Flèches ‹/› sur la grille quand elle dépasse horizontalement.
