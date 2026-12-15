@@ -24,6 +24,26 @@
     volume: 0.8,        // volume global (0..1), appliqué par un GainNode maître.
   };
 
+  // --- Persistance ------------------------------------------------------------
+  // Tout l'état sauf les champs transitoires est sauvé dans localStorage à chaque
+  // interaction. Au chargement, l'état sauvé écrase les valeurs par défaut.
+  const STORE = 'arpegiator.v1';
+  function save() {
+    try {
+      const { playing, chordIdx, lastFreq, playCounter, ...persist } = state;
+      localStorage.setItem(STORE, JSON.stringify(persist));
+    } catch (_) { /* stockage indisponible */ }
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORE);
+      if (raw) Object.assign(state, JSON.parse(raw));
+    } catch (_) { /* contenu corrompu : on garde les défauts */ }
+  }
+  let saveTimer = 0;
+  function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+  load();
+
   // --- Audio ------------------------------------------------------------------
 
   let ac = null, master = null;
@@ -544,10 +564,29 @@
 
   // --- Démarrage --------------------------------------------------------------
 
+  // Reporte l'état restauré dans les contrôles du DOM avant le premier rendu.
+  function restoreUI() {
+    const set = (id, v) => { const el = document.getElementById(id); if (el != null && v != null) el.value = v; };
+    set('bpm', state.bpm);
+    set('rate', state.rate);
+    set('order', state.order);
+    set('octaves', state.octaves);
+    set('swing', state.swing);
+    set('meter', state.meter);
+    set('steps', state.steps);
+    set('volume', Math.round(state.volume * 100));
+  }
+  restoreUI();
   buildGrid();
   bindControls();
   bindScrollArrows();
   bindLangChange();
   renderChordList();
   renderChordNotes();
+
+  // Sauve à chaque interaction + à la fermeture. Debounce 300 ms.
+  document.addEventListener('input', scheduleSave);
+  document.addEventListener('change', scheduleSave);
+  document.addEventListener('click', scheduleSave);
+  window.addEventListener('beforeunload', save);
 })();
