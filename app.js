@@ -532,9 +532,11 @@
       const row = document.createElement("div");
       row.className = "chord-row" + (i === state.chordIdx && state.playing ? " current" : "");
       const durHtml = `
-        <select class="dur" title="${T("duration_title")}" style="width:56px">
-          ${DURATIONS.map(d => `<option value="${d}" ${d === c.duration ? "selected" : ""}>${DURATION_LABELS[d]}</option>`).join("")}
-        </select>`;
+        <label class="hint" style="margin:0">${T("chord_duration_label")}
+          <select class="dur" title="${T("duration_title")}" style="width:56px">
+            ${DURATIONS.map(d => `<option value="${d}" ${d === c.duration ? "selected" : ""}>${DURATION_LABELS[d]}</option>`).join("")}
+          </select>
+        </label>`;
       row.innerHTML = `
         <span class="idx">${i + 1}</span>
         <select class="root">
