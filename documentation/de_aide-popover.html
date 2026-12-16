@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hilfedialog — Arpegiator — Dokumentation</title>
+<title>Hilfefenster — Arpegiator — Dokumentation</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #22242a; background: #f5f3ee; }
@@ -34,22 +34,25 @@
 <body>
 <main>
   <header><a class="back" href="de_index.html">← Zurück zum Index</a></header>
-  <h1>Hilfedialog</h1>
-  <p class="lead">Modaler Dialog, geöffnet über die « i »-Schaltfläche in der Kopfzeile. Fasst zusammen, wie man die Schieberegler bedient, erklärt die Rolle der drei T / R / G-Flags und zeigt dann Autor und Datum der letzten Veröffentlichung.</p>
-  <img class="shot" src="screenshots/de_aide-popover.jpg" alt="Hilfedialog">
+  <h1>Hilfefenster</h1>
+  <p class="lead">Modales Fenster, das über den Button „i“ in der Kopfzeile geöffnet wird. Es erklärt, wie man die Slider bedient, beschreibt die Bedeutung der drei Flags T / R / G und zeigt den Autor sowie das Datum der letzten Veröffentlichung an.</p>
+  <img class="shot" src="screenshots/de_aide-popover.jpg" alt="Hilfefenster">
   <h2>Inhalt</h2>
   <table class="ui">
     <tbody>
-      <tr><th>Titel « Hilfe » + ✕-Schaltfläche</th><td>Kopfzeile des Dialogs; ✕ schließt das Fenster (auch Escape oder Klick auf den Hintergrund).</td></tr>
-      <tr><th>Bedienung der Schieberegler</th><td>Vertikal am Schieberegler ziehen, um den Wert einzustellen. Doppelklick setzt zurück.</td></tr>
-      <tr><th>T-Flag — Bindung</th><td>Die Note des vorherigen Schritts wird über diesen Schritt gehalten, ohne neuen Anschlag (wie eine Bindung in der Notenschrift).</td></tr>
-      <tr><th>R-Flag — Zufall</th><td>Bei jedem Durchlauf wählt die Engine eine Zufallsnote aus dem aktuellen Akkord, statt der Arpeggio-Reihenfolge zu folgen.</td></tr>
-      <tr><th>G-Flag — Glide</th><td>Die Tonhöhe gleitet kontinuierlich auf oder ab von der Note des vorherigen Schritts (Portamento / Slide).</td></tr>
-      <tr><th>Wiedergabe-Erinnerung</th><td>Während der Wiedergabe dauert jeder Akkord einen Takt, und das Raster wird wiederholt.</td></tr>
-      <tr><th>Fußzeile</th><td>Autor: MC4Spam. Letzte Aktualisierung: Datum der letzten Veröffentlichung, in der aktuellen Sprache lokalisiert.</td></tr>
+      <tr><th>Titel „Hilfe“ + Button ✕</th><td>Kopfleiste des modalen Fensters; ✕ schließt das Fenster (ebenso Esc oder Klick auf den Hintergrund).</td></tr>
+      <tr><th>Bedienung der Slider</th><td>Vertikal im Slider ziehen: Wert einstellen. Doppelklick: auf null zurücksetzen.</td></tr>
+      <tr><th>Flag T — Bindung</th><td>Die Note des vorherigen Schritts wird auf diesem Schritt weitergehalten, ohne neuen Anschlag (wie eine Haltebogen-Bindung in der Notation).</td></tr>
+      <tr><th>Flag R — Zufallsnote</th><td>Bei jedem Durchlauf wählt die Engine eine Note zufällig aus dem aktuellen Akkord, statt der Arpeggio-Reihenfolge zu folgen.</td></tr>
+      <tr><th>Flag G — Glide</th><td>Die Tonhöhe gleitet kontinuierlich von der Note des vorherigen Schritts zur Note dieses Schritts (Portamento / Slide).</td></tr>
+      <tr><th>Hinweis zur Wiedergabe</th><td>Jeder Akkord dauert einen Takt, und das Raster wiederholt sich.</td></tr>
+      <tr><th>Fußzeile</th><td>Autor: MC4Spam. Letzte Aktualisierung: Datum der letzten Veröffentlichung, in der aktuellen Sprache angezeigt.</td></tr>
     </tbody>
   </table>
-  <footer>Erstellt am 2026-11-06 — MC4Spam</footer>
+  <h2>Mobile Version</h2>
+  <img class="shot" style="max-width: 360px;" src="screenshots/de_aide-popover_mobile.jpg" alt="Hilfefenster, mobile Version">
+  <p>Auf dem Smartphone nimmt das Hilfefenster nahezu die gesamte Bildschirmbreite ein, damit der Text ohne seitliches Scrollen lesbar bleibt. Die Schließen-Schaltfläche ✕ bleibt in der Kopfleiste sichtbar.</p>
+  <footer>Erstellt am 2026-12-16 — MC4Spam</footer>
 </main>
 </body>
 </html>

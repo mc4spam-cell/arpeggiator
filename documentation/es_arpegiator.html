@@ -35,19 +35,22 @@
 <main>
   <header><a class="back" href="es_index.html">← Volver al índice</a></header>
   <h1>Pantalla principal</h1>
-  <p class="lead">Arpegiator es un arpegiador por pasos en una sola página: defines un grid de acordes, configuras cada paso (tono, octava, duración y tres flags T/R/G) y pulsas reproducir. El acorde actual se arpegia según el orden elegido (ascendente, descendente, aleatorio, …); el grid se repite por ciclo de compases, un acorde por compás. Selector de idioma (6 idiomas: FR / EN / ES / DE / ZH / RU) y ayuda integrada en la cabecera.</p>
+  <p class="lead">Arpegiator es un arpegiador por pasos en una sola página: se define una cuadrícula de acordes, se configura cada paso (altura, octava, duración y tres flags T/R/G) y se inicia la reproducción. El acorde en curso se arpegia según el orden elegido (ascendente, descendente, aleatorio, etc.); la cuadrícula se repite en bucle, un acorde por compás. Selector de idioma (4 idiomas: FR / EN / ES / DE) y ayuda integrada en la cabecera.</p>
   <img class="shot" src="screenshots/es_arpegiator.jpg" alt="Pantalla principal">
-  <h2>Vista general de la interfaz</h2>
+  <h2>Elementos de la interfaz</h2>
   <table class="ui">
     <tbody>
-      <tr><th>Cabecera</th><td>Título « Arpegiator », subtítulo, botón de Ayuda redondo (i) y selector de idioma redondo (bandera).</td></tr>
-      <tr><th>Sección Transporte</th><td>Panel con todos los ajustes de reproducción: BPM, Compás (3/4, 4/4, 5/8, 7/8), Pasos por compás (1 a 48), Subdivisión (1/4 a 1/32, incluidos tresillos), Orden del arpegio, Octavas y Swing.</td></tr>
-      <tr><th>Grid de acordes</th><td>Una fila compacta por acorde: fundamental, calidad (maj, min, maj7, …), octava, previsualización de las notas. Un botón redondo + a la derecha añade un nuevo acorde tras la fila. A partir de la 2ª fila, un botón redondo − elimina la fila. El acorde en curso está resaltado en el color de acento.</td></tr>
-      <tr><th>Grid de pasos</th><td>Siete carriles apilados, uno por parámetro: PASO (botón on/off por paso), TONO, OCTAVA, DURACIÓN (deslizadores verticales con dado « aleatorio » para barajar toda la fila), luego LIGADURA, NOTA ALEATORIA y PORTAMENTO (un carril por flag, un botón de color por paso). Arrastra verticalmente en un deslizador para ajustar; doble clic para reiniciar. Las flechas ‹ › aparecen cuando el grid se desborda horizontalmente.</td></tr>
-      <tr><th>Barra de acciones fija abajo</th><td>Siempre visible en cualquier tamaño de pantalla: botón Reproducir/Parar (el texto sigue el estado) y botón Exportar MIDI.</td></tr>
+      <tr><th>Cabecera</th><td>Título « Arpegiator », botón de ayuda redondo (i) y selector de idioma redondo (bandera).</td></tr>
+      <tr><th>Sección Transporte</th><td>Panel con todos los ajustes de reproducción: BPM, Compás (3/4, 4/4, 5/8, 7/8), Pasos por compás (1 a 48), Velocidad (1/4 a 1/32, incluidos tresillos), Orden del arpegio (Ascendente, Descendente, Asc-Desc, Desc-Asc, En orden tocado, Aleatorio, Acorde), Octavas, Swing y Volumen (slider).</td></tr>
+      <tr><th>Cuadrícula de acordes</th><td>Una fila compacta por acorde: fundamental, calidad (maj, min, maj7, …), octava, «Compases» (duración en compases: 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4, ajustada a valores musicales) y vista previa de las notas. Un botón redondo + a la derecha añade un acorde tras la fila. A partir de la 2.ª fila, un botón redondo − elimina la fila. El acorde en reproducción queda resaltado en el color de acento.</td></tr>
+      <tr><th>Cuadrícula de pasos</th><td>Siete filas apiladas: PASOS (on/off por paso), PITCH, OCTAVA, DURACIÓN (sliders verticales con botón de dado « aleatorio » para aleatorizar toda la fila), y después LIGADO (T), NOTA ALEATORIA (R) y GLIDE (G), una fila por flag con un botón de color por paso. Arrastra verticalmente en un slider para ajustar el valor; doble clic lo restablece. Las flechas ‹ › aparecen cuando la cuadrícula desborda horizontalmente.</td></tr>
+      <tr><th>Barra de acciones fija inferior</th><td>Siempre visible: botón Reproducir / Parar (el texto sigue al estado), Guardar (descarga los ajustes como JSON), Importar (carga un .json de Arpegiator o un preset de Harmonie, cuya cuadrícula de acordes se convierte) y Exportar (exporta MIDI).</td></tr>
     </tbody>
   </table>
-  <footer>Generado el 2026-11-06 — MC4Spam</footer>
+  <h2>Versión móvil</h2>
+  <img class="shot" src="screenshots/es_arpegiator_mobile.jpg" alt="Pantalla principal en versión móvil">
+  <p>En pantalla estrecha, la cuadrícula de acordes se simplifica y la barra de acciones inferior ocupa todo el ancho de la pantalla.</p>
+  <footer>Generado el 2026-12-16 — MC4Spam</footer>
 </main>
 </body>
 </html>
