@@ -255,7 +255,7 @@
 
   // Fabrique un slider vertical personnalisé.
   // Appelle onChange(valeur) à chaque déplacement ; double-clic → defaultVal.
-  function makeVSlider({ min, max, value, defaultVal, center, format, onChange }) {
+  function makeVSlider({ min, max, value, defaultVal, center, format, onChange, snapFn }) {
     const el = document.createElement("div");
     el.className = "vs" + (center ? " center" : "");
     el.innerHTML = `<div class="fill"></div>`;
@@ -280,6 +280,7 @@
     label.textContent = format(value);
     const set = (v) => {
       v = Math.max(min, Math.min(max, v));
+      if (snapFn) v = snapFn(v);
       el.dataset.val = v;
       paint(v);
       label.textContent = format(v);
@@ -308,10 +309,12 @@
              fmt: (v) => (v >= 0 ? "+" : "") + Math.round(v) },
     octave:{ min: -2, max: 2, def: 0, center: true, snap: 1,
              fmt: (v) => (v >= 0 ? "+" : "") + Math.round(v) },
-    duration:{ min: 0.25, max: 4, def: 1, center: false, snap: 0.25,
-             fmt: (v) => v.toFixed(2) },
+    duration:{ min: 0.25, max: 4, def: 1, center: false,
+             snapList: [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4],
+             fmt: (v) => Number.isInteger(v) ? String(v) : (v === 0.25 ? "1/4" : v === 0.5 ? "1/2" : v === 0.75 ? "3/4" : v === 1.5 ? "3/2" : v.toString()) },
   };
   const snap = (v, s) => Math.round(v / s) * s;
+  const snapTo = (v, p) => p.snapList ? p.snapList.reduce((b, x) => Math.abs(x - v) < Math.abs(b - v) ? x : b, p.snapList[0]) : snap(v, p.snap);
 
   function buildGrid() {
     grid.innerHTML = "";
@@ -338,7 +341,7 @@
         for (let k = 0; k < state.steps; k++) {
           const st = state.pattern[k]; if (!st) continue;
           const v = p.min + Math.random() * (p.max - p.min);
-          st[field] = snap(v, p.snap);
+          st[field] = snapTo(v, p);
         }
         buildGrid();
       });
@@ -405,7 +408,8 @@
         ...PARAMS.pitch, value: st.degree,
         defaultVal: PARAMS.pitch.def,
         format: PARAMS.pitch.fmt,
-        onChange: (v) => { st.degree = snap(v, PARAMS.pitch.snap); },
+        snapFn: (v) => snapTo(v, PARAMS.pitch),
+        onChange: (v) => { st.degree = v; },
       });
       pCell.appendChild(pit.el); pCell.appendChild(pit.label);
       lanes.pitch.appendChild(pCell);
@@ -416,7 +420,8 @@
         ...PARAMS.octave, value: st.octave,
         defaultVal: PARAMS.octave.def,
         format: PARAMS.octave.fmt,
-        onChange: (v) => { st.octave = snap(v, PARAMS.octave.snap); },
+        snapFn: (v) => snapTo(v, PARAMS.octave),
+        onChange: (v) => { st.octave = v; },
       });
       oCell.appendChild(oct.el); oCell.appendChild(oct.label);
       lanes.octave.appendChild(oCell);
@@ -424,10 +429,11 @@
       // Cellule duration (len en pas).
       const dCell = document.createElement("div"); dCell.className = "cell";
       const dur = makeVSlider({
-        ...PARAMS.duration, value: st.len,
+        ...PARAMS.duration, value: snapTo(st.len, PARAMS.duration),
         defaultVal: PARAMS.duration.def,
         format: PARAMS.duration.fmt,
-        onChange: (v) => { st.len = snap(v, PARAMS.duration.snap); },
+        snapFn: (v) => snapTo(v, PARAMS.duration),
+        onChange: (v) => { st.len = v; },
       });
       dCell.appendChild(dur.el); dCell.appendChild(dur.label);
       lanes.duration.appendChild(dCell);
