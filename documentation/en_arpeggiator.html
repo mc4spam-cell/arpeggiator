@@ -21,7 +21,8 @@ table.ui{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
 table.ui th,table.ui td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 table.ui th{background:var(--panel2);width:30%}
 footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border-top:1px solid var(--line);margin-top:48px}
-</style>
+  .shot.section { margin: 8px 0 16px; max-width: 100%; display: block; }
+  </style>
 </head>
 <body>
 <header><a class="back" href="en_index.html">← Back to Documentation Index</a></header>
@@ -47,6 +48,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border
 </table>
 
 <h2>Transport</h2>
+  <img class="shot section" src="screenshots/en_transport.jpg" alt="Transport">
 <p>The Transport panel contains nine controls that set the global tempo, the metre, the rhythmic resolution of the steps, the order in which chord notes are played, the octave span and the overall level. Changing the meter automatically recalculates the number of steps per bar, and this value can then be adjusted by hand.</p>
 <table class="ui">
   <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
@@ -63,6 +65,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border
 </table>
 
 <h2>Chord grid</h2>
+  <img class="shot section" src="screenshots/en_chords.jpg" alt="Chord grid">
 <p>The chord grid holds one row per chord. Playback walks through the rows from top to bottom, and each row lasts the number of bars set in its Bars column. The grid is the harmonic source of the arpeggio, while the step grid below it decides how each note of these chords is played. The chord currently sounding is outlined in gold, so you can follow the progression while it plays.</p>
 <table class="ui">
   <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
@@ -79,6 +82,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border
 </table>
 
 <h2>Step grid</h2>
+  <img class="shot section" src="screenshots/en_steps.jpg" alt="Step grid">
 <p>The step grid contains seven stacked lanes, with one column per step. Each column is one step of the arpeggio, and the lanes below describe the on/off state, the pitch, the octave, the duration and three articulation flags for that step. Lanes that are sliders can be set by a vertical drag, and double-clicking resets them. When the grid is wider than the window, the ‹ and › arrows appear so you can scroll it horizontally.</p>
 <table class="ui">
   <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
@@ -98,6 +102,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border
 </table>
 
 <h2>Action bar</h2>
+  <img class="shot section" src="screenshots/en_actions.jpg" alt="Action bar">
 <p>The action bar is fixed at the bottom of the window and is always visible, whatever the scroll position. It holds four equal buttons. The bar is the only place where playback is started and stopped and where files are exchanged with your computer.</p>
 <table class="ui">
   <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>

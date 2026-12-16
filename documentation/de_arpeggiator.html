@@ -25,7 +25,8 @@
   table.ui.detail thead th { color: var(--accent); }
   footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
   a { color: var(--link); }
-</style>
+  .shot.section { margin: 8px 0 16px; max-width: 100%; display: block; }
+  </style>
 </head>
 <body>
 <main>
@@ -47,6 +48,7 @@
   </table>
 
   <h2>Transport</h2>
+  <img class="shot section" src="screenshots/de_transport.jpg" alt="Transport">
   <p>Der Transport-Bereich enthält die globalen Einstellungen der Wiedergabe. Sie gelten für das gesamte Muster und bleiben beim Akkordwechsel unverändert. Alle Werte werden bei jeder Änderung automatisch im Browser gespeichert und beim nächsten Öffnen der Seite wiederhergestellt. Die folgende Tabelle beschreibt jedes Bedienelement mit Typ, Wertebereich, Standardwert und Wirkung.</p>
   <table class="ui detail">
     <thead>
@@ -65,6 +67,7 @@
   </table>
 
   <h2>Akkord-Raster</h2>
+  <img class="shot section" src="screenshots/de_chords.jpg" alt="Akkord-Raster">
   <p>Das Akkord-Raster bestimmt, welche Harmonie wiedergegeben wird. Der Arpeggiator arbeitet die Zeilen von oben nach unten ab. Jede Zeile ist ein Akkord und bleibt so lange aktiv, bis ihre Dauer in Takten abgelaufen ist. Danach springt die Wiedergabe zur nächsten Zeile, und nach der letzten Zeile beginnt das Raster wieder von vorn. Der gerade spielende Akkord ist golden umrandet, sodass man den Ablauf am Bildschirm verfolgen kann. Die erste Zeile enthält keinen Button „−“, damit immer mindestens ein Akkord vorhanden ist.</p>
   <table class="ui detail">
     <thead>
@@ -83,6 +86,7 @@
   </table>
 
   <h2>Schritt-Raster</h2>
+  <img class="shot section" src="screenshots/de_steps.jpg" alt="Schritt-Raster">
   <p>Das Schritt-Raster definiert den Rhythmus und die Ausgestaltung jedes einzelnen Schritts. Es besteht aus sieben Zeilen, die jeweils einen Parameter darstellen. Jede Spalte entspricht einem Schritt innerhalb des Takts. Ein Klick auf den Zeilentitel schaltet die gesamte Zeile ein oder aus. Bei den Slidern wird vertikal gezogen, um einen Wert einzustellen, und ein Doppelklick setzt den Wert auf den Ausgangswert zurück. Wenn das Raster breiter ist als der Bildschirm, erscheinen die Pfeile ‹ und ›, mit denen man seitlich blättern kann.</p>
   <table class="ui detail">
     <thead>
@@ -102,6 +106,7 @@
   </table>
 
   <h2>Aktionsleiste</h2>
+  <img class="shot section" src="screenshots/de_actions.jpg" alt="Aktionsleiste">
   <p>Die Aktionsleiste ist am unteren Rand fixiert und immer sichtbar, auch wenn man durch die übrige Seite scrollt. Sie enthält die vier wichtigsten Funktionen. Zusätzlich speichert der Arpeggiator alle Einstellungen automatisch im Browser unter dem Schlüssel <code>arpeggiator.v1</code>, sodass ein Neustart der Seite die letzte Konfiguration wiederherstellt.</p>
   <table class="ui detail">
     <thead>
