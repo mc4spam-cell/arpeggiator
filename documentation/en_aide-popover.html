@@ -5,54 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help window — Arpeggiator — Documentation</title>
 <style>
+  :root { --bg: #0f1114; --panel: #1a1d23; --panel2: #22262e; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f38; --accent: #d4a658; --accent-ink: #0f1114; --link: #e6c07b; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #22242a; background: #f5f3ee; }
+  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
   main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
-  header a.back { font-size: 13px; color: #6b7079; text-decoration: none; }
-  header a.back:hover { color: #b77d12; }
+  header a.back { font-size: 13px; color: var(--muted); text-decoration: none; }
+  header a.back:hover { color: var(--accent); }
   h1 { font-size: 28px; margin: 12px 0 4px; letter-spacing: -.01em; }
   h2 { font-size: 18px; margin: 28px 0 10px; }
-  .lead { color: #6b7079; margin: 0 0 24px; font-size: 15px; }
-  .shot { width: 100%; border: 1px solid #dcd8ce; border-radius: 10px; margin: 16px 0 24px; display: block; }
-  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; }
-  table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid #dcd8ce; font-size: 14px; }
-  table.ui th { width: 30%; color: #22242a; font-weight: 600; background: #ffffff; }
-  table.ui td { color: #44464d; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
-  .card { display: block; background: #ffffff; border: 1px solid #dcd8ce; border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: #b77d12; }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; color: #6b7079; font-size: 13px; }
-  .lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
-  .lang-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; background: #ffffff; border: 1px solid #dcd8ce; border-radius: 12px; text-decoration: none; color: inherit; font-size: 15px; }
-  .lang-card:hover { border-color: #b77d12; }
-  .lang-card .flag { font-size: 36px; }
-  footer { margin-top: 48px; color: #9399a3; font-size: 12px; text-align: center; }
-  a { color: #b77d12; }
+  .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+  .shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 24px; display: block; }
+  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; background: var(--panel2); border: 1px solid var(--line); }
+  table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
+  table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
+  table.ui td { color: var(--muted); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
+  a { color: var(--link); }
+  .btn-doc { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
+  .btn-doc:hover { background: var(--link); }
+  .center { text-align: center; margin: 16px 0 24px; }
 </style>
 </head>
 <body>
 <main>
-  <header><a class="back" href="en_index.html">← Back to Documentation Index</a></header>
+  <header><a class="back" href="en_index.html">← Back to index</a></header>
   <h1>Help window</h1>
-  <p class="lead">Modal window opened from the « i » button in the header. It recalls how to use the sliders, details the role of the three T / R / G flags, and offers a « Full documentation » button that opens this documentation in the current language in a new tab.</p>
+  <p class="lead">Modal window opened from the « i » button in the header. It recalls how to use the sliders, explains the role of the three flags T / R / G, and gives access to the full documentation.</p>
   <img class="shot" src="screenshots/en_aide-popover.jpg" alt="Help window">
-  <h2>Contents</h2>
+  <h2>Content</h2>
   <table class="ui">
     <tbody>
-      <tr><th>« Help » title + ✕ button</th><td>Modal header bar; ✕ closes the window (Escape or a click on the background also work).</td></tr>
-      <tr><th>Slider usage</th><td>Drag vertically in a slider to set its value. Double-click to reset it.</td></tr>
-      <tr><th>T flag — Tie</th><td>The previous step's note is sustained over this step, with no new attack (like a tie in music notation).</td></tr>
-      <tr><th>R flag — Random</th><td>On each pass, the engine picks a random note from the current chord instead of following the arpeggio order.</td></tr>
-      <tr><th>G flag — Glide</th><td>Pitch slides continuously up or down from the previous step's note (portamento / slide).</td></tr>
-      <tr><th>Playback reminder</th><td>Each chord lasts one bar, and the grid loops.</td></tr>
-      <tr><th>« Full documentation → » button</th><td>Orange button centered at the bottom of the window. Opens the full documentation in the current language in a new tab.</td></tr>
-      <tr><th>Footer</th><td>Author: MC4Spam, and the date of the last update.</td></tr>
+      <tr><th>“Help” title + ✕ button</th><td>Header bar of the modal window; ✕ closes the window.</td></tr>
+      <tr><th>How to use the sliders</th><td>Drag vertically on a slider to set its value. Double-click: reset to zero.</td></tr>
+      <tr><th>Flag T — Tie</th><td>The note of the previous step is extended over this step, without a new attack (like a tie in music notation).</td></tr>
+      <tr><th>Flag R — Random</th><td>On each pass, the engine picks a random note from the current chord instead of following the arpeggio order.</td></tr>
+      <tr><th>Flag G — Glide</th><td>The pitch rises or falls continuously from the note of the previous step (portamento / slide).</td></tr>
+      <tr><th>Playback reminder</th><td>During playback, each chord lasts one bar and the grid loops.</td></tr>
+      <tr><th>“Full documentation →” button</th><td>Orange button centered at the bottom of the content. It opens the documentation in the current language, in a new tab.</td></tr>
+      <tr><th>Window footer</th><td>Author (MC4Spam) and last update date.</td></tr>
     </tbody>
   </table>
+  <div class="center"><a class="btn-doc" href="en_arpeggiator.html" target="_blank" rel="noopener">Full documentation →</a></div>
   <h2>Mobile version</h2>
+  <img class="shot" src="screenshots/en_aide-popover.jpg" alt="Help window, desktop version">
   <img class="shot" src="screenshots/en_aide-popover_mobile.jpg" alt="Help window, mobile version">
-  <p>On small screens, the help window takes almost the full width of the screen and stays readable without zooming; the T / R / G explanations are shown as a vertical list, and the « Full documentation → » button stays centered below them.</p>
   <footer>Generated 2026-12-16 — MC4Spam</footer>
 </main>
 </body>
