@@ -179,6 +179,13 @@
     width: min(420px, calc(100vw - 32px)); padding: 0; color: var(--text);
     background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
   }
+  dialog#shortcuts {
+    width: min(900px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    display: flex; flex-direction: column;
+  }
+  dialog#shortcuts .body { flex: 1; min-height: 0; padding: 0; overflow: hidden; }
+  dialog#shortcuts iframe { display: block; width: 100%; height: 70vh; border: 0; background: var(--bg); }
   dialog.sheet::backdrop { background: rgba(0, 0, 0, .5); }
   .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--line); }
   .sheet-head h2 { margin: 0; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--text); }
@@ -348,17 +355,7 @@
     <h2 id="scTitle" data-i18n="help">Aide</h2>
     <button class="x" value="close" data-i18n-attr="aria-label:help_close">✕</button>
   </form>
-  <div class="body">
-    <p data-i18n="grid_hint_short" style="white-space: pre-line">Glisser verticalement dans un slider : régler la valeur.
-Double-clic : remettre à zéro.</p>
-    <ul class="flags-help">
-      <li><span class="tag tie">T</span><span data-i18n="help_tie">Tenue : la note du pas précédent se prolonge sur ce pas, sans nouvelle attaque (comme une liaison en notation musicale).</span></li>
-      <li><span class="tag rnd">R</span><span data-i18n="help_rand">Aléatoire : à chaque passage, tire une note au hasard dans l'accord courant au lieu de suivre l'ordre d'arpège.</span></li>
-      <li><span class="tag gld">G</span><span data-i18n="help_glide">Glide : la hauteur monte ou descend en pente continue depuis la note du pas précédent (portamento / slide).</span></li>
-    </ul>
-    <p data-i18n="loop_hint">En lecture, chaque accord dure une mesure et la grille boucle.</p>
-    <p style="text-align:center; margin-top:16px"><a id="docsLink" href="documentation/" target="_blank" rel="noopener" style="display:inline-block; padding:10px 20px; border-radius:6px; text-decoration:none; font-weight:600; background:var(--accent); color:var(--accent-ink)" data-i18n="help_docs_link">Documentation complète →</a></p>
-  </div>
+  <div class="body"><iframe id="docsFrame" title="Documentation"></iframe></div>
   <p class="sc-credits">
     <span data-i18n="help_author">Auteur</span> : MC4Spam<br>
     <span data-i18n="help_updated">Dernière mise à jour</span> : <span id="aboutDate"></span>
@@ -386,17 +383,25 @@ Double-clic : remettre à zéro.</p>
       dateEl.textContent = d.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
     };
     fmtDate();
-    // Lien vers la doc dans la langue courante (fallback : page de sélection).
-    const docsEl = document.getElementById('docsLink');
+    // Doc dans la langue courante, chargée dans un iframe à l'ouverture.
+    const iframe = document.getElementById('docsFrame');
     const SUPPORTED_DOCS = ['fr', 'en', 'es', 'de'];
-    const setDocsHref = () => {
-      if (!docsEl) return;
+    const docsSrc = () => {
       const lang = (window.i18n && window.i18n.lang) || 'en';
-      docsEl.href = SUPPORTED_DOCS.includes(lang) ? `documentation/${lang}_index.html` : 'documentation/';
+      return SUPPORTED_DOCS.includes(lang) ? `documentation/${lang}_arpeggiator.html` : 'documentation/';
     };
-    setDocsHref();
-    window.addEventListener('langchange', () => { fmtDate(); setDocsHref(); });
-    btn.addEventListener('click', () => { btn.setAttribute('aria-expanded', 'true'); dlg.showModal(); });
+    const loadDocs = () => { if (iframe) iframe.src = docsSrc() + '#embed'; };
+    if (iframe) iframe.addEventListener('load', () => {
+      try {
+        const d = iframe.contentDocument;
+        if (!d) return;
+        const style = d.createElement('style');
+        style.textContent = '.back,header,footer{display:none!important}main{padding:16px 20px!important;max-width:none!important}table.ui{table-layout:auto}table.ui th{width:auto;min-width:120px}';
+        d.head.appendChild(style);
+      } catch (_) {}
+    });
+    window.addEventListener('langchange', () => { fmtDate(); if (dlg.open) loadDocs(); });
+    btn.addEventListener('click', () => { btn.setAttribute('aria-expanded', 'true'); loadDocs(); dlg.showModal(); });
     dlg.addEventListener('close', () => btn.setAttribute('aria-expanded', 'false'));
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   })();
