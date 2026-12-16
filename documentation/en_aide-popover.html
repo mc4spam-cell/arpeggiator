@@ -3,53 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help window — Arpeggiator — Documentation</title>
+<title>Arpeggiator — Help Window Reference</title>
 <style>
-  :root { --bg: #0f1114; --panel: #1a1d23; --panel2: #22262e; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f38; --accent: #d4a658; --accent-ink: #0f1114; --link: #e6c07b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
-  header a.back { font-size: 13px; color: var(--muted); text-decoration: none; }
-  header a.back:hover { color: var(--accent); }
-  h1 { font-size: 28px; margin: 12px 0 4px; letter-spacing: -.01em; }
-  h2 { font-size: 18px; margin: 28px 0 10px; }
-  .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-  .shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 24px; display: block; }
-  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; background: var(--panel2); border: 1px solid var(--line); }
-  table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
-  table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
-  table.ui td { color: var(--muted); }
-  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
-  a { color: var(--link); }
-  .btn-doc { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
-  .btn-doc:hover { background: var(--link); }
-  .center { text-align: center; margin: 16px 0 24px; }
+:root{--bg:#0f1114;--panel:#1a1d23;--panel2:#22262e;--text:#e5e7eb;--muted:#9ca3af;--line:#2a2f38;--accent:#d4a658;--accent-ink:#0f1114;--link:#e6c07b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+header{padding:16px 24px;border-bottom:1px solid var(--line)}
+header a{color:var(--link);text-decoration:none}
+main{max-width:960px;margin:0 auto;padding:24px}
+h1{color:var(--accent);margin:8px 0 4px}
+h2{color:var(--text);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:40px}
+a{color:var(--link)}
+.lead{color:var(--muted)}
+.shot{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:700;color:var(--accent-ink);background:var(--accent)}
+.btn-link{display:inline-block;background:var(--accent);color:var(--accent-ink)!important;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px}
+table.ui{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+table.ui th,table.ui td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ui th{background:var(--panel2);width:30%}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border-top:1px solid var(--line);margin-top:48px}
 </style>
 </head>
 <body>
+<header><a class="back" href="en_index.html">← Back to Documentation Index</a></header>
 <main>
-  <header><a class="back" href="en_index.html">← Back to index</a></header>
-  <h1>Help window</h1>
-  <p class="lead">Modal window opened from the « i » button in the header. It recalls how to use the sliders, explains the role of the three flags T / R / G, and gives access to the full documentation.</p>
-  <img class="shot" src="screenshots/en_aide-popover.jpg" alt="Help window">
-  <h2>Content</h2>
-  <table class="ui">
-    <tbody>
-      <tr><th>“Help” title + ✕ button</th><td>Header bar of the modal window; ✕ closes the window.</td></tr>
-      <tr><th>How to use the sliders</th><td>Drag vertically on a slider to set its value. Double-click: reset to zero.</td></tr>
-      <tr><th>Flag T — Tie</th><td>The note of the previous step is extended over this step, without a new attack (like a tie in music notation).</td></tr>
-      <tr><th>Flag R — Random</th><td>On each pass, the engine picks a random note from the current chord instead of following the arpeggio order.</td></tr>
-      <tr><th>Flag G — Glide</th><td>The pitch rises or falls continuously from the note of the previous step (portamento / slide).</td></tr>
-      <tr><th>Playback reminder</th><td>During playback, each chord lasts one bar and the grid loops.</td></tr>
-      <tr><th>“Full documentation →” button</th><td>Orange button centered at the bottom of the content. It opens the documentation in the current language, in a new tab.</td></tr>
-      <tr><th>Window footer</th><td>Author (MC4Spam) and last update date.</td></tr>
-    </tbody>
-  </table>
-  <div class="center"><a class="btn-doc" href="en_arpeggiator.html" target="_blank" rel="noopener">Full documentation →</a></div>
-  <h2>Mobile version</h2>
-  <img class="shot" src="screenshots/en_aide-popover.jpg" alt="Help window, desktop version">
-  <img class="shot" src="screenshots/en_aide-popover_mobile.jpg" alt="Help window, mobile version">
-  <footer>Generated 2026-12-16 — MC4Spam</footer>
+<h1>Arpeggiator — Help Window Reference</h1>
+<p class="lead">The Help window is a dialog that opens from the (i) button in the header of the Arpeggiator. It gives a short summary of the controls that are easiest to misuse, explains the three colored flags of the step grid, and links to the full guide. This page describes every element of that window, its content and its effect, so that you can check what the window says and know what it is for.</p>
+
+<img class="shot" src="screenshots/en_aide-popover.jpg" alt="Desktop view of the Help window of the Arpeggiator">
+
+<h2>Opening and closing the window</h2>
+<p>The Help window is opened by clicking the round (i) button at the right of the header. It appears above the application as a dialog, so the arpeggio can keep running while you read it. It is closed with the ✕ button in its title bar. The window does not change any setting, so opening and closing it has no effect on the arpeggio, the chord grid or the saved state.</p>
+<table class="ui">
+  <thead><tr><th>Element</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>(i) button</th><td>Round button in the header</td><td>Click, no value</td><td>Opens the Help window. Clicking it again while the window is open has no further effect.</td></tr>
+    <tr><th>Title "Help"</th><td>Dialog title</td><td>Fixed text</td><td>Identifies the window. It has no interaction.</td></tr>
+    <tr><th>✕ close button</th><td>Button in the title bar</td><td>Click, no value</td><td>Closes the Help window and returns to the application.</td></tr>
+  </tbody>
+</table>
+
+<h2>Reminders</h2>
+<p>The window opens with a short reminder about the gesture that controls the sliders, which are used for Volume and for the PITCH, OCTAVE and DURATION lanes of the step grid. Dragging vertically in a slider sets its value, and double-clicking it resets the value to its default.</p>
+<table class="ui">
+  <thead><tr><th>Element</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>Slider reminder</th><td>Text line</td><td>"Drag vertically in a slider: set the value. Double-click: reset."</td><td>Explains that a vertical drag sets the value of a slider, and that a double-click resets it to its default.</td></tr>
+  </tbody>
+</table>
+
+<h2>Flags</h2>
+<p>The step grid uses three flags that are displayed as colored pills. Each flag is a per-step switch, and each one changes how the note of that step is played. The flags are read-only in this window; they are set in the step grid, where a click on a lane title switches all steps of that lane at once.</p>
+<table class="ui">
+  <thead><tr><th>Element</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th><span class="pill">T</span> Tie</th><td>Colored pill with label</td><td>On or off for each step; default off</td><td>When on, the note is extended from the previous step without a new attack, as a legato tie.</td></tr>
+    <tr><th><span class="pill">R</span> Random note</th><td>Colored pill with label</td><td>On or off for each step; default off</td><td>When on, the step plays a random note of the chord instead of the next note of the order.</td></tr>
+    <tr><th><span class="pill">G</span> Glide</th><td>Colored pill with label</td><td>On or off for each step; default off</td><td>When on, the pitch glides from the previous note to the note of this step, as a portamento.</td></tr>
+  </tbody>
+</table>
+
+<h2>Playback reminder</h2>
+<p>The window also reminds you how playback moves through the chord grid. During playback each chord lasts one bar, regardless of the value shown in its Bars column, and the grid then loops back to the first row. This reminder applies to the playback behaviour described in the Help window; for the full meaning of the Bars column, see the chord grid section of the full guide.</p>
+<table class="ui">
+  <thead><tr><th>Element</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>Playback reminder</th><td>Text line</td><td>"During playback, each chord lasts one bar and the grid loops."</td><td>Explains that playback advances one chord per bar and that the grid repeats from the start once the last chord has played.</td></tr>
+  </tbody>
+</table>
+
+<h2>Full documentation link</h2>
+<p>At the foot of the Help window, a centered orange button leads to the full guide. The button opens the English full guide in a new browser tab, so the application stays open in its original tab.</p>
+<table class="ui">
+  <thead><tr><th>Element</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>"Full documentation →" button</th><td>Centered orange button (link)</td><td>Click, no value</td><td>Opens <code>en_arpeggiator.html</code> in a new tab.</td></tr>
+  </tbody>
+</table>
+
+<h2>Credits</h2>
+<p>The last part of the window gives the author and the date of the most recent update of the application. These lines are informational only and have no interaction.</p>
+<table class="ui">
+  <thead><tr><th>Element</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>Author line</th><td>Text line</td><td>"Author: MC4Spam"</td><td>Names the author of the application.</td></tr>
+    <tr><th>Update line</th><td>Text line</td><td>"Last update: December 16, 2026"</td><td>Gives the date of the most recent update of the application.</td></tr>
+  </tbody>
+</table>
+
+<h2>Mobile version</h2>
+<p>On a narrow screen the Help window fills most of the width of the screen and is shown over the application in the same way. Its title, the ✕ close button, the reminders, the three flags, the playback reminder, the orange full documentation button and the credits all remain present, arranged in a single column. The screenshot below shows this layout.</p>
+<img class="shot" src="screenshots/en_aide-popover_mobile.jpg" alt="Mobile view of the Help window of the Arpeggiator">
+
+<footer>Generated 2026-12-16 — MC4Spam</footer>
 </main>
 </body>
 </html>

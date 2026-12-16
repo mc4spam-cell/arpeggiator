@@ -24,44 +24,55 @@
   table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
   table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
   table.ui td { color: var(--muted); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
-  .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  .lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
-  .lang-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; font-size: 15px; }
-  .lang-card:hover { border-color: var(--accent); }
-  .lang-card .flag { font-size: 36px; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
-  a { color: var(--link); }
+  table.ui strong { color: var(--text); }
+  p { color: var(--text); }
   .btn-doc { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
   .btn-doc:hover { background: var(--link); color: var(--accent-ink); }
   .center { text-align: center; margin: 16px 0 24px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
+  a { color: var(--link); }
 </style>
 </head>
 <body>
 <main>
   <header><a class="back" href="fr_index.html">← Retour à l'index</a></header>
   <h1>Fenêtre d'aide</h1>
-  <p class="lead">Fenêtre modale ouverte depuis le bouton « i » de l'en-tête. Elle rappelle comment manipuler les sliders, détaille le rôle des trois flags T / R / G et donne accès à la documentation complète.</p>
-  <img class="shot" src="screenshots/fr_aide-popover.jpg" alt="Fenêtre d'aide">
-  <h2>Contenu</h2>
+  <p class="lead">La fenêtre d'aide est une fenêtre modale ouverte par le bouton « i » de l'en-tête. Elle rappelle comment manipuler les sliders, explique le rôle des trois flags T, R et G, précise le fonctionnement de la lecture et donne accès à la documentation complète. Elle se ferme avec le bouton ✕ ou en cliquant en dehors de la fenêtre.</p>
+  <p>Le titre de la fenêtre est « Aide ». Le contenu est court et se lit en quelques secondes : c'est un aide-mémoire, pas un mode d'emploi complet. Les trois flags sont présentés sous forme de pastilles colorées, chacune accompagnée d'une phrase qui décrit son effet sur le pas. Le bouton doré en bas permet de passer à la documentation complète, qui s'ouvre dans un nouvel onglet.</p>
+  <p>Les crédits sont en bas de la fenêtre : auteur (MC4Spam) et date de dernière mise à jour de l'application.</p>
+  <img class="shot" src="screenshots/fr_aide-popover.jpg" alt="Fenêtre d'aide en thème sombre">
+
+  <h2>Contenu de la fenêtre</h2>
   <table class="ui">
     <tbody>
-      <tr><th>Titre « Aide » + bouton ✕</th><td>Barre d'en-tête de la fenêtre modale ; ✕ ferme la fenêtre.</td></tr>
-      <tr><th>Mode d'emploi des sliders</th><td>Glisser verticalement dans un slider : régler la valeur. Double-clic : remettre à zéro.</td></tr>
-      <tr><th>Flag T — Tenue</th><td>La note du pas précédent se prolonge sur ce pas, sans nouvelle attaque (comme une liaison en notation musicale).</td></tr>
-      <tr><th>Flag R — Aléatoire</th><td>À chaque passage, le moteur tire une note au hasard dans l'accord courant au lieu de suivre l'ordre d'arpège.</td></tr>
-      <tr><th>Flag G — Glide</th><td>La hauteur monte ou descend en pente continue depuis la note du pas précédent (portamento / slide).</td></tr>
-      <tr><th>Rappel lecture</th><td>En lecture, chaque accord dure une mesure et la grille boucle.</td></tr>
-      <tr><th>Bouton « Documentation complète → »</th><td>Bouton doré centré, en bas du contenu. Il ouvre la documentation dans la langue courante, dans un nouvel onglet.</td></tr>
-      <tr><th>Pied de la fenêtre</th><td>Auteur (MC4Spam) et date de dernière mise à jour.</td></tr>
+      <tr><th>Titre « Aide »</th><td>Texte, non interactif, en haut de la fenêtre.</td></tr>
+      <tr><th>Bouton ✕</th><td>Bouton de fermeture, en haut à droite. Ferme la fenêtre et revient à l'écran principal.</td></tr>
+      <tr><th>Rappel des sliders</th><td>Texte : « Glisser verticalement dans un slider : régler la valeur. Double-clic : remettre à zéro. »</td></tr>
+      <tr><th>Pastille T — Tenue</th><td>Pastille colorée. Texte : la note du pas précédent se prolonge sur ce pas, sans nouvelle attaque (comme une liaison en notation musicale).</td></tr>
+      <tr><th>Pastille R — Note aléatoire</th><td>Pastille colorée. Texte : à chaque passage, tire une note au hasard dans l'accord courant au lieu de suivre l'ordre d'arpège.</td></tr>
+      <tr><th>Pastille G — Glide</th><td>Pastille colorée. Texte : la hauteur monte ou descend en pente continue depuis la note du pas précédent (portamento).</td></tr>
+      <tr><th>Rappel de lecture</th><td>Texte : « En lecture, chaque accord dure une mesure et la grille boucle. »</td></tr>
+      <tr><th>Bouton « Documentation complète → »</th><td>Bouton doré centré. Ouvre l'index de la documentation dans la langue courante (<code>fr_index.html</code> en français), dans un nouvel onglet.</td></tr>
+      <tr><th>Auteur</th><td>Texte : « Auteur : MC4Spam ».</td></tr>
+      <tr><th>Dernière mise à jour</th><td>Texte : date de dernière mise à jour de l'application, mise en forme selon la langue courante (16 décembre 2026).</td></tr>
     </tbody>
   </table>
-  <div class="center"><a class="btn-doc" href="fr_arpeggiator.html" target="_blank" rel="noopener">Documentation complète →</a></div>
+
+  <h2>Détail des flags</h2>
+  <p>Les trois flags T, R et G sont les seuls boutons à deux états répétés sur chaque pas de la grille des pas. Ils se combinent librement sur un même pas : un pas peut être à la fois tenu, aléatoire et glissé. Le tableau ci-dessous reprend leur effet, à titre de rappel.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>T — Tenue</th><td>Liaison avec le pas précédent : pas de nouvelle attaque, la note est prolongée.</td></tr>
+      <tr><th>R — Note aléatoire</th><td>Le pas tire une note au hasard dans l'accord en cours, au lieu de suivre l'ordre choisi.</td></tr>
+      <tr><th>G — Glide</th><td>Portamento : la hauteur glisse depuis la note du pas précédent jusqu'à celle de ce pas.</td></tr>
+    </tbody>
+  </table>
+  <div class="center"><a class="btn-doc" href="fr_index.html" target="_blank" rel="noopener">Documentation complète →</a></div>
+
   <h2>Version mobile</h2>
-  <img class="shot" src="screenshots/fr_aide-popover_mobile.jpg" alt="Fenêtre d'aide, version mobile">
+  <p>Sur petit écran, la fenêtre occupe presque toute la largeur de l'écran. Le titre et le bouton ✕ restent en haut, le contenu défile si nécessaire, et le bouton « Documentation complète » reste centré dans le texte.</p>
+  <img class="shot" src="screenshots/fr_aide-popover_mobile.jpg" alt="Fenêtre d'aide, version mobile, en thème sombre">
+
   <footer>Généré le 2026-12-16 — MC4Spam</footer>
 </main>
 </body>

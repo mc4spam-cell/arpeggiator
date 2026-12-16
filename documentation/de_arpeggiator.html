@@ -15,19 +15,14 @@
   h2 { font-size: 18px; margin: 28px 0 10px; }
   .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
   .shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 24px; display: block; }
-  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; }
+  .shot.mobile { max-width: 360px; margin-left: auto; margin-right: auto; }
+  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; background: var(--panel2); border: 1px solid var(--line); }
   table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
   table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
-  table.ui td { color: var(--muted); background: var(--panel2); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
-  .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  .lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
-  .lang-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; font-size: 15px; }
-  .lang-card:hover { border-color: var(--accent); }
-  .lang-card .flag { font-size: 36px; }
+  table.ui td { color: var(--muted); }
+  table.ui.detail th { width: auto; white-space: nowrap; }
+  table.ui.detail td:nth-child(n+2) { color: var(--muted); }
+  table.ui.detail thead th { color: var(--accent); }
   footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
   a { color: var(--link); }
 </style>
@@ -36,21 +31,97 @@
 <main>
   <header><a class="back" href="de_index.html">← Zurück zum Index</a></header>
   <h1>Hauptbildschirm</h1>
-  <p class="lead">Arpeggiator ist ein Schritt-Arpeggiator auf einer einzigen Seite: Man legt ein Akkord-Raster fest, stellt jeden Schritt ein (Tonhöhe, Oktave, Dauer und die drei Flags T / R / G) und startet die Wiedergabe. Der aktuelle Akkord wird gemäß der gewählten Reihenfolge (aufwärts, abwärts, zufällig usw.) arpeggiert. Jeder Akkord dauert einen Takt, und das Raster wiederholt sich. Im Kopfbereich befinden sich der Hilfe-Button und die Sprachauswahl (4 Sprachen: FR / EN / ES / DE).</p>
+  <p class="lead">Arpeggiator ist ein Schritt-Arpeggiator, der komplett auf einer einzigen Seite untergebracht ist. Man legt zuerst ein Akkord-Raster fest, dann stellt man jeden Schritt ein (Tonhöhe, Oktave, Dauer sowie die drei Flags T, R und G) und startet die Wiedergabe. Der aktuell spielende Akkord wird gemäß der gewählten Reihenfolge arpeggiert, etwa aufwärts, abwärts oder zufällig. Jeder Akkord dauert standardmäßig einen Takt, danach wiederholt sich das gesamte Raster. Über den Button „i“ öffnet sich das Hilfefenster, und die Flagge im Kopfbereich wechselt die Sprache zwischen FR, EN, ES und DE.</p>
   <img class="shot" src="screenshots/de_arpeggiator.jpg" alt="Hauptbildschirm">
+
   <h2>Elemente der Oberfläche</h2>
+  <p>Die folgende Tabelle listet die sichtbaren Bereiche des Hauptbildschirms von oben nach unten auf. Jeder Bereich wird unten im Detail beschrieben.</p>
   <table class="ui">
     <tbody>
       <tr><th>Kopfzeile</th><td>Titel „Arpeggiator“, runder Hilfe-Button (i) und runder Sprachauswahl-Button (Flagge).</td></tr>
-      <tr><th>Transport-Bereich</th><td>Panel mit allen Wiedergabeparametern: BPM, Takt (3/4, 4/4, 5/8, 7/8), Schritte pro Takt, Unterteilung (1/4 bis 1/32, einschließlich Triolen), Reihenfolge des Arpeggios (Aufwärts, Abwärts, Auf-Ab, Ab-Auf, In Spielreihenfolge, Zufällig, Akkord), Oktaven, Swing und Lautstärke (Slider).</td></tr>
-      <tr><th>Akkord-Raster</th><td>Eine kompakte Zeile pro Akkord: Grundton, Qualität (maj, min, maj7, …), Oktave (Okt), Dauer in Takten („Takte“, gerastet auf 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4) und Notenvorschau (z. B. C E G). Ein rundes +-Button rechts fügt nach der Zeile einen neuen Akkord ein. Ab der 2. Zeile löscht ein −-Button die Zeile; in der 1. Zeile ist er ausgeblendet. Der gerade spielende Akkord ist mit der Akzentfarbe umrahmt.</td></tr>
-      <tr><th>Schritt-Raster</th><td>Sieben übereinanderliegende Zeilen, eine pro Parameter: SCHRITT (Ein/Aus-Button pro Schritt), TONHÖHE, OKTAVE, DAUER (vertikale Slider mit Button „Zufall“, der die gesamte Zeile zufällig neu setzt), dann BINDUNG (T), ZUFALLSNOTE (R) und GLIDE (G), jeweils mit einem farbigen Button pro Schritt. Vertikal im Slider ziehen, um den Wert einzustellen; Doppelklick setzt auf den Ausgangswert zurück.</td></tr>
-      <tr><th>Feste Aktionsleiste unten</th><td>Immer sichtbar, auf allen Bildschirmen: Abspielen / Stopp (der Text folgt dem Zustand), Speichern (lädt die Einstellungen als JSON-Datei herunter), Importieren (lädt eine Arpeggiator-.json-Datei oder ein Harmonie-Preset, dessen Akkord-Raster übernommen wird) und Exportieren (exportiert das Muster als MIDI).</td></tr>
+      <tr><th>Transport</th><td>Panel mit allen Wiedergabeparametern: BPM, Takt, Schritte pro Takt, Rate, Reihenfolge, Oktaven, Swing und Lautstärke.</td></tr>
+      <tr><th>Akkord-Raster</th><td>Eine Zeile pro Akkord mit Grundton, Qualität, Oktave, Dauer in Takten und Notenvorschau, rechts die Buttons + und −.</td></tr>
+      <tr><th>Schritt-Raster</th><td>Sieben übereinanderliegende Zeilen: SCHRITTE, PITCH, OKTAVE, DAUER, BINDUNG (T), ZUFALLSNOTE (R) und GLIDE (G).</td></tr>
+      <tr><th>Aktionsleiste</th><td>Feste Leiste unten mit vier Buttons: Abspielen / Stopp, Speichern, Importieren und Exportieren.</td></tr>
     </tbody>
   </table>
+
+  <h2>Transport</h2>
+  <p>Der Transport-Bereich enthält die globalen Einstellungen der Wiedergabe. Sie gelten für das gesamte Muster und bleiben beim Akkordwechsel unverändert. Alle Werte werden bei jeder Änderung automatisch im Browser gespeichert und beim nächsten Öffnen der Seite wiederhergestellt. Die folgende Tabelle beschreibt jedes Bedienelement mit Typ, Wertebereich, Standardwert und Wirkung.</p>
+  <table class="ui detail">
+    <thead>
+      <tr><th>Steuerelement</th><th>Typ</th><th>Werte</th><th>Standard</th><th>Wirkung</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>BPM</th><td>Zahlenfeld mit Regler</td><td>50 bis 220</td><td>110</td><td>Tempo in Schlägen pro Minute. Bestimmt die Länge eines Schlags und damit die Dauer aller Schritte.</td></tr>
+      <tr><th>Takt</th><td>Auswahlliste</td><td>3/4, 4/4, 5/8, 7/8</td><td>4/4</td><td>Taktart der Wiedergabe. Wird mit den übrigen Einstellungen gespeichert und in der Exportdatei berücksichtigt.</td></tr>
+      <tr><th>Schritte pro Takt</th><td>Zahlenfeld</td><td>1 bis 48</td><td>16</td><td>Anzahl der Schritte, aus denen ein Takt besteht. Das Schritt-Raster zeigt entsprechend viele Spalten.</td></tr>
+      <tr><th>Rate</th><td>Auswahlliste</td><td>1/4, 1/8, 1/8T, 1/16, 1/16T, 1/32</td><td>1/16</td><td>Notenwert eines einzelnen Schritts. Die Kennung T steht für Triolen: drei Schritte füllen die Zeit von zwei gleich langen Noten.</td></tr>
+      <tr><th>Reihenfolge</th><td>Auswahlliste</td><td>Aufwärts, Abwärts, Auf-Ab, Ab-Auf, In Spielreihenfolge, Zufällig, Akkord</td><td>Aufwärts</td><td>Legt fest, in welcher Reihenfolge die Töne des aktuellen Akkords erklingen. „Akkord“ spielt bei jedem Schritt alle Töne gleichzeitig.</td></tr>
+      <tr><th>Oktaven</th><td>Zahlenfeld</td><td>1 bis 4</td><td>1</td><td>Erweitert die Tonfolge des Akkords über mehrere Oktaven. Bei der Reihenfolge „Akkord“ ohne Wirkung.</td></tr>
+      <tr><th>Swing</th><td>Regler</td><td>0 bis 0,6 in Schritten von 0,05</td><td>0</td><td>Verschiebt jeden zweiten Schritt zeitlich nach hinten. Bei 0 erklingen alle Schritte gleichmäßig.</td></tr>
+      <tr><th>Lautstärke</th><td>Schieberegler</td><td>0 bis 100</td><td>80</td><td>Globaler Ausgangspegel des Arpeggios. Bei 0 ist die Wiedergabe stumm.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Akkord-Raster</h2>
+  <p>Das Akkord-Raster bestimmt, welche Harmonie wiedergegeben wird. Der Arpeggiator arbeitet die Zeilen von oben nach unten ab. Jede Zeile ist ein Akkord und bleibt so lange aktiv, bis ihre Dauer in Takten abgelaufen ist. Danach springt die Wiedergabe zur nächsten Zeile, und nach der letzten Zeile beginnt das Raster wieder von vorn. Der gerade spielende Akkord ist golden umrandet, sodass man den Ablauf am Bildschirm verfolgen kann. Die erste Zeile enthält keinen Button „−“, damit immer mindestens ein Akkord vorhanden ist.</p>
+  <table class="ui detail">
+    <thead>
+      <tr><th>Steuerelement</th><th>Typ</th><th>Werte</th><th>Standard</th><th>Wirkung</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>Index</th><td>Anzeige (nur lesen)</td><td>1, 2, 3 …</td><td>fortlaufend</td><td>Laufende Nummer des Akkords in der Reihenfolge des Rasters. Der aktuelle Akkord ist golden umrandet.</td></tr>
+      <tr><th>Grundton</th><td>Auswahlliste</td><td>C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, B (12 Halbtöne)</td><td>C</td><td>Tonika des Akkords. Bestimmt, auf welcher Tonhöhe der Akkord aufgebaut wird.</td></tr>
+      <tr><th>Qualität</th><td>Auswahlliste</td><td>maj, min, maj7, min7, dom7, dim, aug, sus2, sus4, add9, maj9, min9</td><td>maj</td><td>Akkordtyp. Legt die Intervalle über dem Grundton fest, zum Beispiel Dur, Moll oder Septakkord.</td></tr>
+      <tr><th>Okt</th><td>Zahlenfeld</td><td>1 bis 6</td><td>4</td><td>Oktavlage des Akkords, in der seine Töne erklingen.</td></tr>
+      <tr><th>Takte</th><td>Auswahlliste</td><td>1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4</td><td>1</td><td>Dauer des Akkords in Takten. Ein Wert von 1 entspricht einem vollen Takt.</td></tr>
+      <tr><th>Vorschau</th><td>Anzeige (nur lesen)</td><td>Töne des Akkords, z. B. „C E G“</td><td>aus Grundton und Qualität</td><td>Zeigt die Noten des Akkords, damit man die Harmonie ohne Abspielen prüfen kann.</td></tr>
+      <tr><th>+</th><td>Runder Button</td><td>–</td><td>–</td><td>Fügt nach dieser Zeile einen neuen Akkord mit Standardwerten ein.</td></tr>
+      <tr><th>−</th><td>Runder Button</td><td>–</td><td>–</td><td>Löscht diese Zeile. In der ersten Zeile ist der Button ausgeblendet.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Schritt-Raster</h2>
+  <p>Das Schritt-Raster definiert den Rhythmus und die Ausgestaltung jedes einzelnen Schritts. Es besteht aus sieben Zeilen, die jeweils einen Parameter darstellen. Jede Spalte entspricht einem Schritt innerhalb des Takts. Ein Klick auf den Zeilentitel schaltet die gesamte Zeile ein oder aus. Bei den Slidern wird vertikal gezogen, um einen Wert einzustellen, und ein Doppelklick setzt den Wert auf den Ausgangswert zurück. Wenn das Raster breiter ist als der Bildschirm, erscheinen die Pfeile ‹ und ›, mit denen man seitlich blättern kann.</p>
+  <table class="ui detail">
+    <thead>
+      <tr><th>Steuerelement</th><th>Typ</th><th>Werte</th><th>Standard</th><th>Wirkung</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>SCHRITTE</th><td>Zeilentitel und Ein/Aus-Button pro Schritt</td><td>an / aus</td><td>an</td><td>Schaltet einen Schritt ein oder aus. Ausgeschaltete Schritte erzeugen keinen Ton. Ein Klick auf den Titel schaltet die ganze Zeile.</td></tr>
+      <tr><th>PITCH</th><td>Vertikaler Slider pro Schritt</td><td>−7 bis +7</td><td>0</td><td>Verschiebt die Tonhöhe des Schritts innerhalb der Tonfolge des Akkords um die angegebene Anzahl Stufen.</td></tr>
+      <tr><th>OKTAVE</th><td>Vertikaler Slider pro Schritt</td><td>−2 bis +2</td><td>0</td><td>Verschiebt die Tonhöhe des Schritts um die angegebene Anzahl Oktaven.</td></tr>
+      <tr><th>DAUER</th><td>Vertikaler Slider pro Schritt, musikalisch gerastet</td><td>Stufen von 0,25 bis 4</td><td>1</td><td>Bestimmt, wie lange der Ton des Schritts klingt. Die Werte rasten auf musikalische Notenlängen ein.</td></tr>
+      <tr><th>BINDUNG (T)</th><td>Flag-Zeile mit Button pro Schritt</td><td>an / aus</td><td>aus</td><td>Verlängert die Note des vorherigen Schritts über diesen Schritt, ohne neuen Anschlag.</td></tr>
+      <tr><th>ZUFALLSNOTE (R)</th><td>Flag-Zeile mit Button pro Schritt</td><td>an / aus</td><td>aus</td><td>Der Schritt spielt bei jedem Durchlauf eine zufällige Note des aktuellen Akkords statt der Note der Reihenfolge.</td></tr>
+      <tr><th>GLIDE (G)</th><td>Flag-Zeile mit Button pro Schritt</td><td>an / aus</td><td>aus</td><td>Die Tonhöhe gleitet vom Ton des vorherigen Schritts kontinuierlich zum Ton dieses Schritts (Portamento).</td></tr>
+      <tr><th>Zufall-Button</th><td>Button am Ende jeder Slider-Zeile</td><td>–</td><td>–</td><td>Setzt alle Werte dieser Zeile zufällig neu. Gilt für PITCH, OKTAVE und DAUER.</td></tr>
+      <tr><th>‹ ›</th><td>Pfeil-Buttons</td><td>–</td><td>–</td><td>Erscheinen bei Überlauf des Rasters und blättern seitlich durch die Schritte.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Aktionsleiste</h2>
+  <p>Die Aktionsleiste ist am unteren Rand fixiert und immer sichtbar, auch wenn man durch die übrige Seite scrollt. Sie enthält die vier wichtigsten Funktionen. Zusätzlich speichert der Arpeggiator alle Einstellungen automatisch im Browser unter dem Schlüssel <code>arpeggiator.v1</code>, sodass ein Neustart der Seite die letzte Konfiguration wiederherstellt.</p>
+  <table class="ui detail">
+    <thead>
+      <tr><th>Steuerelement</th><th>Typ</th><th>Werte</th><th>Standard</th><th>Wirkung</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>Abspielen / Stopp</th><td>Umschalt-Button</td><td>Abspielen oder Stopp</td><td>Abspielen</td><td>Startet oder beendet die Wiedergabe. Die Beschriftung wechselt je nach Zustand.</td></tr>
+      <tr><th>Speichern</th><td>Button</td><td>–</td><td>–</td><td>Lädt die aktuellen Einstellungen als Datei <code>arpeggiator-settings.json</code> herunter.</td></tr>
+      <tr><th>Importieren</th><td>Button mit Dateiauswahl</td><td>Arpeggiator-JSON oder Harmonie-Preset</td><td>–</td><td>Lädt eine Arpeggiator-Datei. Bei einem Harmonie-Preset wird dessen Akkord-Raster in das Akkord-Raster übernommen.</td></tr>
+      <tr><th>Exportieren</th><td>Button</td><td>–</td><td>–</td><td>Exportiert das Muster als MIDI-Datei <code>arpeggiator.mid</code>, mit demselben Tempo und denselben Noten wie bei der Wiedergabe.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Hilfefenster</h2>
+  <p>Der Button „i“ in der Kopfzeile öffnet ein Dialogfenster mit einer Kurzanleitung zu den Schiebereglern und den Flags T, R und G. Es enthält außerdem den Button „Vollständige Dokumentation →“, der diese Anleitung in einem neuen Tab öffnet. Die Details zum Hilfefenster stehen auf der Seite <a href="de_aide-popover.html">Hilfefenster</a>.</p>
+
   <h2>Mobile Version</h2>
-  <img class="shot" style="max-width: 360px;" src="screenshots/de_arpeggiator_mobile.jpg" alt="Hauptbildschirm, mobile Version">
-  <p>Auf dem Smartphone bleibt die untere Aktionsleiste (Abspielen, Speichern, Importieren, Exportieren) über die volle Breite des Bildschirms sichtbar, damit alle vier Buttons mit dem Daumen erreichbar sind.</p>
+  <p>Auf dem Smartphone bleiben die Aktionsleiste mit Abspielen, Speichern, Importieren und Exportieren sowie die Kopfzeile erhalten. Die Raster passen sich der Breite an, und bei Bedarf lässt sich das Schritt-Raster seitlich verschieben.</p>
+  <img class="shot" src="screenshots/de_arpeggiator.jpg" alt="Hauptbildschirm, Desktop-Version">
+  <img class="shot mobile" src="screenshots/de_arpeggiator_mobile.jpg" alt="Hauptbildschirm, mobile Version">
   <footer>Erstellt am 2026-12-16 — MC4Spam</footer>
 </main>
 </body>

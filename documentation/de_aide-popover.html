@@ -15,19 +15,13 @@
   h2 { font-size: 18px; margin: 28px 0 10px; }
   .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
   .shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 24px; display: block; }
-  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; }
+  .shot.mobile { max-width: 360px; margin-left: auto; margin-right: auto; }
+  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; background: var(--panel2); border: 1px solid var(--line); }
   table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
   table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
-  table.ui td { color: var(--muted); background: var(--panel2); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
-  .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  .lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
-  .lang-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; font-size: 15px; }
-  .lang-card:hover { border-color: var(--accent); }
-  .lang-card .flag { font-size: 36px; }
+  table.ui td { color: var(--muted); }
+  table.ui.detail th { width: auto; white-space: nowrap; }
+  table.ui.detail thead th { color: var(--accent); }
   footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
   a { color: var(--link); }
   .btn-doc { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
@@ -39,25 +33,41 @@
 <main>
   <header><a class="back" href="de_index.html">← Zurück zum Index</a></header>
   <h1>Hilfefenster</h1>
-  <p class="lead">Modales Fenster, das über den Button „i“ in der Kopfzeile geöffnet wird. Es erklärt bei den Slidern die Bedienung, beschreibt die drei Flags T / R / G und enthält einen Button zur vollständigen Dokumentation sowie Angaben zu Autor und Datum.</p>
+  <p class="lead">Modales Fenster, das über den Button „i“ in der Kopfzeile geöffnet wird. Es erinnert an die Bedienung der Schieberegler, erklärt die Rolle der drei Flags T, R und G und bietet einen direkten Zugang zur vollständigen Dokumentation. Das Fenster lässt sich mit dem Button ✕ oder außerhalb des Fensters schließen und blockiert die Wiedergabe nicht: Der Arpeggio läuft im Hintergrund weiter, während das Fenster geöffnet ist.</p>
   <img class="shot" src="screenshots/de_aide-popover.jpg" alt="Hilfefenster">
-  <h2>Inhalt</h2>
-  <table class="ui">
+
+  <h2>Inhalt des Hilfefensters</h2>
+  <p>Die Tabelle beschreibt jedes Element des Fensters von oben nach unten. Typ, Werte, Standard und Wirkung sind jeweils angegeben, soweit sie für das Element zutreffen. Bei Hinweistexten gibt es keinen Standardwert, da sie nur erklären.</p>
+  <table class="ui detail">
+    <thead>
+      <tr><th>Element</th><th>Typ</th><th>Werte</th><th>Standard</th><th>Wirkung</th></tr>
+    </thead>
     <tbody>
-      <tr><th>Titel „Hilfe“ + Button ✕</th><td>Kopfleiste des modalen Fensters; ✕ schließt das Fenster (ebenso die Taste Esc oder ein Klick auf den Hintergrund).</td></tr>
-      <tr><th>Bedienung der Slider</th><td>Vertikal im Slider ziehen: Wert einstellen. Doppelklick: auf den Ausgangswert zurücksetzen.</td></tr>
-      <tr><th>Flag T — Bindung</th><td>Die Note des vorherigen Schritts wird auf diesem Schritt weitergehalten, ohne neuen Anschlag (wie eine Haltebindung in der Notation).</td></tr>
-      <tr><th>Flag R — Zufallsnote</th><td>Bei jedem Durchlauf wählt der Motor eine Note zufällig aus dem aktuellen Akkord, statt der Reihenfolge des Arpeggios zu folgen.</td></tr>
-      <tr><th>Flag G — Glide</th><td>Die Tonhöhe gleitet stufenlos von der Note des vorherigen Schritts zur Note dieses Schritts (Portamento / Slide).</td></tr>
-      <tr><th>Hinweis zur Wiedergabe</th><td>Jeder Akkord dauert einen Takt, und das Raster wiederholt sich.</td></tr>
-      <tr><th>Button „Vollständige Dokumentation →“</th><td>Zentrierter oranger Button unter den Hinweisen. Er öffnet die vollständige Dokumentation in der aktuellen Sprache in einem neuen Tab.</td></tr>
-      <tr><th>Fußbereich</th><td>Autor: MC4Spam. Letzte Aktualisierung: 16. Dezember 2026.</td></tr>
+      <tr><th>Titelzeile „Hilfe“</th><td>Anzeige (nur lesen)</td><td>–</td><td>–</td><td>Kopfzeile des modalen Fensters. Zeigt an, welches Fenster geöffnet ist.</td></tr>
+      <tr><th>✕</th><td>Button</td><td>–</td><td>–</td><td>Schließt das Hilfefenster und gibt den Blick auf den Hauptbildschirm frei.</td></tr>
+      <tr><th>Bedienung der Slider</th><td>Hinweistext</td><td>Vertikal ziehen, Doppelklick</td><td>–</td><td>Erklärt, dass man vertikal ziehen muss, um den Wert eines Schiebereglers zu ändern, und dass ein Doppelklick auf 0 zurücksetzt.</td></tr>
+      <tr><th>Flag T — Bindung</th><td>Hinweistext</td><td>an / aus pro Schritt</td><td>aus</td><td>Die Note des vorherigen Schritts wird über diesen Schritt verlängert, ohne neuen Anschlag. Entspricht einer Bindung in der Notenschrift.</td></tr>
+      <tr><th>Flag R — Zufallsnote</th><td>Hinweistext</td><td>an / aus pro Schritt</td><td>aus</td><td>Bei jedem Durchlauf wählt der Schritt eine zufällige Note des aktuellen Akkords, statt der Note der gewählten Reihenfolge zu folgen.</td></tr>
+      <tr><th>Flag G — Glide</th><td>Hinweistext</td><td>an / aus pro Schritt</td><td>aus</td><td>Die Tonhöhe steigt oder fällt kontinuierlich von der Note des vorherigen Schritts aus (Portamento, Gleiten).</td></tr>
+      <tr><th>Wiedergabe-Hinweis</th><td>Hinweistext</td><td>–</td><td>–</td><td>Während der Wiedergabe dauert jeder Akkord einen Takt, und das Raster wiederholt sich danach.</td></tr>
+      <tr><th>„Vollständige Dokumentation →“</th><td>Orangefarbener Button, zentriert</td><td>–</td><td>–</td><td>Öffnet die vollständige Dokumentation in einem neuen Tab, in der Sprache der Oberfläche. Hier: <a href="de_arpeggiator.html">de_arpeggiator.html</a>.</td></tr>
+      <tr><th>Fußzeile des Fensters</th><td>Anzeige (nur lesen)</td><td>Autor MC4Spam, 16. Dezember 2026</td><td>–</td><td>Nennt den Autor und das Datum der letzten Aktualisierung.</td></tr>
     </tbody>
   </table>
+
+  <h2>Bedienung</h2>
+  <p>Ein Schieberegler wird durch vertikales Ziehen mit der Maus oder mit dem Finger verstellt. Nach oben steigt der Wert, nach unten sinkt er. Ein Doppelklick setzt den Wert auf den Ausgangswert zurück. Die drei Flags T, R und G sind dagegen einfache Ein/Aus-Schalter pro Schritt. Sie werden durch einen Klick auf die Zelle gesetzt und durch einen erneuten Klick wieder entfernt. Ein Klick auf den Zeilentitel eines Flags schaltet die gesamte Zeile um.</p>
+
+  <h2>Flags T, R und G</h2>
+  <p>Die drei Flags beeinflussen, wie ein einzelner Schritt klingt. Sie lassen sich unabhängig voneinander kombinieren. Ein Schritt mit T und G wird zum Beispiel gebunden und gleitet zugleich von der vorherigen Tonhöhe, sofern beide Bedingungen erfüllt sind. Das Hilfefenster fasst die Bedeutung jedes Flags knapp zusammen. Die vollständige Beschreibung mit Beispielen findet sich in der Anleitung zum Hauptbildschirm.</p>
+
+  <h2>Vollständige Dokumentation</h2>
   <div class="center"><a class="btn-doc" href="de_arpeggiator.html" target="_blank" rel="noopener">Vollständige Dokumentation →</a></div>
+  <p>Der orangefarbene Button führt zur ausführlichen Anleitung des Hauptbildschirms. Dort sind alle Bereiche der Oberfläche in Tabellen beschrieben.</p>
+
   <h2>Mobile Version</h2>
-  <img class="shot" style="max-width: 360px;" src="screenshots/de_aide-popover_mobile.jpg" alt="Hilfefenster, mobile Version">
-  <p>Auf dem Smartphone nimmt das Hilfefenster nahezu die gesamte Bildschirmbreite ein, damit der Text ohne seitliches Scrollen lesbar bleibt. Die Schließen-Schaltfläche ✕ bleibt in der Kopfleiste sichtbar.</p>
+  <img class="shot" src="screenshots/de_aide-popover.jpg" alt="Hilfefenster, Desktop-Version">
+  <img class="shot mobile" src="screenshots/de_aide-popover_mobile.jpg" alt="Hilfefenster, mobile Version">
   <footer>Erstellt am 2026-12-16 — MC4Spam</footer>
 </main>
 </body>

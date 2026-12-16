@@ -3,37 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arpeggiator — Documentation</title>
+<title>Arpeggiator — Documentation Index</title>
 <style>
-  :root { --bg: #0f1114; --panel: #1a1d23; --panel2: #22262e; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f38; --accent: #d4a658; --accent-ink: #0f1114; --link: #e6c07b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
-  header a.back { font-size: 13px; color: var(--muted); text-decoration: none; }
-  header a.back:hover { color: var(--accent); }
-  h1 { font-size: 28px; margin: 12px 0 4px; letter-spacing: -.01em; }
-  h2 { font-size: 18px; margin: 28px 0 10px; }
-  .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
-  .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
-  a { color: var(--link); }
+:root{--bg:#0f1114;--panel:#1a1d23;--panel2:#22262e;--text:#e5e7eb;--muted:#9ca3af;--line:#2a2f38;--accent:#d4a658;--accent-ink:#0f1114;--link:#e6c07b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+header{padding:16px 24px;border-bottom:1px solid var(--line)}
+header a{color:var(--link);text-decoration:none}
+main{max-width:960px;margin:0 auto;padding:24px}
+h1{color:var(--accent);margin:8px 0 4px}
+h2{color:var(--text);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:40px}
+a{color:var(--link)}
+.lead{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 8px;color:var(--accent)}
+.card p{margin:0 0 12px;color:var(--muted)}
+.card a{font-weight:600}
+.btn-link{display:inline-block;background:var(--accent);color:var(--accent-ink)!important;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px}
+table.ui{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+table.ui th,table.ui td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ui th{background:var(--panel2);width:30%}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border-top:1px solid var(--line);margin-top:48px}
 </style>
 </head>
 <body>
+<header><a href="index.html">← Change language</a></header>
 <main>
-  <header><a class="back" href="index.html">← Change language</a></header>
-  <h1>Arpeggiator — Documentation</h1>
-  <p class="lead">Guide to the application's pages and controls.</p>
-  <h2>Pages</h2>
-  <div class="cards">
-    <a class="card" href="en_arpeggiator.html"><h3>Main screen</h3><p>Transport, chord grid, step grid, action bar (Play, Save, Import, Export).</p></a>
-    <a class="card" href="en_aide-popover.html"><h3>Help window</h3><p>Reminder of the interactions, explanation of the T, R and G flags, and access to the full documentation.</p></a>
+<h1>Arpeggiator — Documentation</h1>
+<p class="lead">Arpeggiator is a step arpeggiator that runs entirely in the browser. You define chords in a grid, and the engine plays an arpeggio shaped by a step pattern. Settings can be saved locally, exported to a JSON file, and the arpeggio can be exported as a MIDI file. This index gives access to the two documents available in English.</p>
+
+<div class="cards">
+  <div class="card">
+    <h3>Full guide</h3>
+    <p>A complete, control-by-control description of the application: transport settings, the chord grid, the step grid with its lanes and flags, the action bar, storage, import and export, and the mobile layout. Every control is listed with its type, value range, default and effect.</p>
+    <a class="btn-link" href="en_arpeggiator.html">Open the full guide →</a>
   </div>
-  <footer>Generated 2026-12-16 — MC4Spam</footer>
+  <div class="card">
+    <h3>Help window</h3>
+    <p>A description of the in-app help window opened from the (i) button: its reminders, the explanation of the three colored flags T, R and G, the playback reminder, the link to the full guide, and the credits.</p>
+    <a class="btn-link" href="en_aide-popover.html">Open the help window reference →</a>
+  </div>
+</div>
+
+<h2>How to use this documentation</h2>
+<p>Start with the full guide if you are discovering the application. Each section of the guide follows the layout of the screen, from the header to the action bar at the bottom. Each table lists one control per row, so you can look up a control by its visible name and find what it does. The help window reference is shorter and is intended for readers who already know the interface and want to check the content of the in-app help.</p>
+<p>The application is available in four languages: French, English, Spanish and German. The language is chosen from the flag button in the header. To read this documentation in another language, use the link at the top of this page to return to the language selection page.</p>
+
+<h2>Related information</h2>
+<p>The settings you make are saved automatically in the browser's local storage under the key <code>arpeggiator.v1</code>, and every change is recorded. A separate file can be produced at any time with the Save button, which downloads <code>arpeggiator-settings.json</code> containing the full state of the application. Files saved this way can be loaded back with the Import button, which also accepts Harmonie presets.</p>
+
+<footer>Generated 2026-12-16 — MC4Spam</footer>
 </main>
 </body>
 </html>

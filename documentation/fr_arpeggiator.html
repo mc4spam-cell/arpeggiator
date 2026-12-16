@@ -25,37 +25,91 @@
   table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
   table.ui td { color: var(--muted); }
   table.ui strong { color: var(--text); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
-  .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  .lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
-  .lang-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; font-size: 15px; }
-  .lang-card:hover { border-color: var(--accent); }
-  .lang-card .flag { font-size: 36px; }
+  p { color: var(--text); }
   footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
   a { color: var(--link); }
 </style>
 </head>
 <body>
 <main>
-  <header><a class="back" href="index.html">← Changer de langue</a></header>
+  <header><a class="back" href="fr_index.html">← Retour à l'index</a></header>
   <h1>Écran principal</h1>
-  <p class="lead">Arpeggiator est un arpégiateur à pas tenant dans une page unique : on définit une grille d'accords, on paramètre chaque pas (pitch, octave, durée, et trois flags T / R / G), puis on lance la lecture. L'accord en cours est arpégé selon l'ordre choisi (montant, descendant, aléatoire, etc.) ; la grille boucle, un accord dure une mesure. Le bouton « i » ouvre l'aide et le drapeau change la langue (FR / EN / ES / DE).</p>
-  <img class="shot" src="screenshots/fr_arpeggiator.jpg" alt="Écran principal">
-  <h2>Éléments de l'interface</h2>
+  <p class="lead">Arpeggiator est un arpégiateur à pas qui tient dans une seule page. On définit une grille d'accords, on règle chaque pas de l'arpège (activation, hauteur, octave, durée et trois flags T, R, G), puis on lance la lecture. Le moteur joue chaque accord selon l'ordre choisi (montant, descendant, aléatoire, etc.) ; un accord dure le nombre de mesures indiqué dans la grille, et la grille boucle.</p>
+  <p>L'écran se compose de quatre zones, de haut en bas : l'en-tête, la section Transport, la grille d'accords et la grille des pas. Une barre d'actions fixe reste visible en bas de l'écran pendant tout le défilement. Le bouton « i » de l'en-tête ouvre la fenêtre d'aide, et le drapeau ouvre le sélecteur de langue. L'interface existe en plusieurs langues (français, anglais, espagnol, allemand, chinois et russe selon le dictionnaire de l'application).</p>
+  <p>Les réglages sont enregistrés automatiquement dans le navigateur (localStorage, clé <code>arpeggiator.v1</code>) à chaque modification. Ils peuvent aussi être sauvegardés dans un fichier JSON avec le bouton Enregistrer, puis rechargés avec Importer. L'export MIDI (bouton Exporter) produit un fichier <code>arpeggiator.mid</code> au format SMF 0, qui rejoue exactement ce qui est entendu en lecture.</p>
+  <img class="shot" src="screenshots/fr_arpeggiator.jpg" alt="Écran principal de l'application en thème sombre">
+
+  <h2>En-tête</h2>
   <table class="ui">
     <tbody>
-      <tr><th>En-tête</th><td>Titre « Arpeggiator », bouton Aide (i) et sélecteur de langue (drapeau).</td></tr>
-      <tr><th>Section Transport</th><td>Panneau de tous les paramètres de lecture : BPM, Mesure (3/4, 4/4, 5/8, 7/8), Pas par mesure, Débit (1/4 à 1/32 y compris triolets), Ordre (Montant, Descendant, Montant-descendant, Descendant-montant, Dans l'ordre joué, Aléatoire, Accord), Octaves, Swing et Volume.</td></tr>
-      <tr><th>Grille d'accords</th><td>Une ligne par accord : fondamentale, qualité (maj, min, maj7, …), octave, <strong>Mesures</strong> (durée de l'accord en mesures : 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4), aperçu des notes. Le bouton + à droite ajoute un accord ; le bouton − supprime une ligne, à partir de la 2ᵉ (la 1ʳᵉ ligne n'a pas de −).</td></tr>
-      <tr><th>Grille des pas</th><td>Sept lignes empilées : PAS (on/off par pas), PITCH, OCTAVE, DURÉE (sliders verticaux, avec un bouton « aléatoire » par ligne pour tirer toute la ligne au hasard), puis TENUE (T), NOTE ALÉATOIRE (R) et GLIDE (G), une ligne par flag. Glisser verticalement dans un slider règle la valeur ; double-clic remet à zéro.</td></tr>
-      <tr><th>Barre d'actions fixe en bas</th><td>Toujours visible : Lecture / Stop (le libellé suit l'état), Enregistrer (export des réglages au format JSON), Importer (fichier JSON d'Arpeggiator, ou preset Harmonie dont la grille d'accords est convertie) et Exporter (export MIDI).</td></tr>
+      <tr><th>Titre « Arpeggiator »</th><td>Texte, non interactif, à gauche de l'en-tête.</td></tr>
+      <tr><th>Bouton « i » (aide)</th><td>Bouton rond. Ouvre la fenêtre d'aide (voir la page <a href="fr_aide-popover.html">Fenêtre d'aide</a>).</td></tr>
+      <tr><th>Bouton drapeau (langue)</th><td>Bouton rond affichant le drapeau de la langue courante. Ouvre le sélecteur de langue, qui propose les drapeaux des langues disponibles.</td></tr>
     </tbody>
   </table>
+
+  <h2>Transport</h2>
+  <p>La section Transport regroupe les paramètres globaux de lecture. Elle se présente comme un panneau unique. Sur petit écran, les contrôles se répartissent sur plusieurs lignes.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>BPM</th><td>Champ numérique. Tempo en battements par minute. Plage : 40 à 240. Défaut : 110. Effet : vitesse de lecture et durée des pas.</td></tr>
+      <tr><th>Mesure</th><td>Liste déroulante. Valeurs : 3/4, 4/4, 5/8, 7/8. Défaut : 4/4. Effet : définit la métrique ; le nombre de pas par mesure est recalé automatiquement.</td></tr>
+      <tr><th>Pas par mesure</th><td>Champ numérique. Plage : 1 à 48. Défaut : 16 (pour 4/4). Modifiable à la main ; effet : nombre de pas joués par mesure.</td></tr>
+      <tr><th>Débit</th><td>Liste déroulante. Valeurs : 1/4, 1/8, 1/8T (triolet), 1/16, 1/16T (triolet), 1/32. Défaut : 1/16. Effet : durée d'un pas.</td></tr>
+      <tr><th>Ordre</th><td>Liste déroulante à 7 modes : Montant ; Descendant ; Montant-descendant ; Descendant-montant ; Ordre de frappe (ordre dans lequel les notes ont été tenues) ; Aléatoire ; Accord (toutes les notes de l'accord jouées ensemble). Défaut : Montant.</td></tr>
+      <tr><th>Octaves</th><td>Champ numérique. Plage : 1 à 4. Défaut : 1. Effet : nombre d'octaves couvertes par un cycle d'arpège.</td></tr>
+      <tr><th>Swing</th><td>Champ numérique. Plage : 0 à 0,6, pas de 0,05. Défaut : 0. Effet : décale un pas sur deux pour donner un groove ; 0 désactive le swing.</td></tr>
+      <tr><th>Volume</th><td>Curseur (slider horizontal). Plage : 0 à 100. Défaut : 80. Effet : niveau sonore général, relié au gain maître.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Grille d'accords</h2>
+  <p>Chaque ligne de la grille est un accord. Les accords se jouent dans l'ordre, de haut en bas, et la grille reprend au début après le dernier. La ligne de l'accord en cours de lecture est encadrée en doré. Le bouton + à droite d'une ligne insère un accord juste après elle. Les colonnes d'une ligne sont les suivantes.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>Numéro (1, 2, 3…)</th><td>Texte, non interactif. Position de l'accord dans la grille.</td></tr>
+      <tr><th>Fondamentale</th><td>Liste déroulante à 12 valeurs : C, C#, D, D#, E, F, F#, G, G#, A, A#, B. Défaut de la première ligne : C.</td></tr>
+      <tr><th>Qualité</th><td>Liste déroulante à 12 valeurs : maj, min, maj7, min7, dom7, dim, aug, sus2, sus4, add9, maj9, min9. Défaut de la première ligne : maj.</td></tr>
+      <tr><th>Oct</th><td>Champ numérique. Plage : 1 à 6. Défaut : 4. Octave absolue de la fondamentale de l'accord.</td></tr>
+      <tr><th>Mesures</th><td>Liste déroulante à 8 durées crantées : 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4. Défaut : 1. Nombre de mesures pendant lesquelles l'accord reste actif avant de passer au suivant.</td></tr>
+      <tr><th>Aperçu des notes</th><td>Texte, non interactif. Affiche les notes de l'accord (par exemple « C E G » pour C majeur).</td></tr>
+      <tr><th>Bouton +</th><td>Bouton rond. Ajoute un accord sous la ligne. Un accord ajouté reprend les valeurs de la ligne précédente.</td></tr>
+      <tr><th>Bouton −</th><td>Bouton rond. Supprime la ligne. Il n'apparaît pas sur la première ligne, qui doit toujours exister.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Grille des pas</h2>
+  <p>La grille des pas compte sept lignes empilées, avec une colonne par pas, numérotées en haut. Quand le nombre de pas dépasse la largeur de l'écran, la grille défile horizontalement et des flèches ‹ et › apparaissent sur les bords pour la faire défiler. Cliquer sur le titre d'une ligne de flags (T, R ou G) active ou désactive tous les pas de cette ligne d'un coup. Pour les sliders, glisser verticalement règle la valeur ; un double-clic remet le pas à sa valeur par défaut.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>PAS (bouton on/off)</th><td>Un bouton par pas. Défaut : activé. Pas désactivé : silence sur ce pas.</td></tr>
+      <tr><th>PITCH (slider vertical)</th><td>Un curseur par pas. Plage : −7 à +7 demi-tons autour du degré courant. Défaut : 0 (note de l'arpège). Affiche la valeur sous le curseur.</td></tr>
+      <tr><th>PITCH — bouton « aléatoire »</th><td>Bouton sous le titre de la ligne. Tire au hasard les valeurs de toute la ligne PITCH.</td></tr>
+      <tr><th>OCTAVE (slider vertical)</th><td>Un curseur par pas. Plage : −2 à +2 octaves. Défaut : 0.</td></tr>
+      <tr><th>OCTAVE — bouton « aléatoire »</th><td>Bouton sous le titre de la ligne. Tire au hasard les valeurs de toute la ligne OCTAVE.</td></tr>
+      <tr><th>DURÉE (slider vertical cranté)</th><td>Un curseur par pas, crans sur 8 valeurs : 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4 (en pas). Défaut : 1.</td></tr>
+      <tr><th>DURÉE — bouton « aléatoire »</th><td>Bouton sous le titre de la ligne. Tire au hasard les valeurs de toute la ligne DURÉE.</td></tr>
+      <tr><th>TENUE (T, bouton on/off)</th><td>Un bouton par pas. Défaut : désactivé. Si activé, la note prolonge celle du pas précédent sans nouvelle attaque (liaison).</td></tr>
+      <tr><th>NOTE ALÉATOIRE (R, bouton on/off)</th><td>Un bouton par pas. Défaut : désactivé. Si activé, le pas tire une note au hasard dans l'accord au lieu de suivre l'ordre.</td></tr>
+      <tr><th>GLIDE (G, bouton on/off)</th><td>Un bouton par pas. Défaut : désactivé. Si activé, la hauteur glisse en continu (portamento) depuis la note du pas précédent.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Barre d'actions</h2>
+  <p>La barre d'actions est fixée en bas de l'écran et reste toujours visible. Ses quatre boutons ont la même largeur.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>Lecture / Stop</th><td>Bouton principal doré. Lance la lecture ; son libellé devient Stop pendant la lecture pour arrêter.</td></tr>
+      <tr><th>Enregistrer</th><td>Télécharge le fichier <code>arpeggiator-settings.json</code> contenant tout l'état : BPM, mesure, pas, débit, ordre, octaves, swing, volume, motif et grille d'accords.</td></tr>
+      <tr><th>Importer</th><td>Ouvre un sélecteur de fichier. Accepte un JSON d'Arpeggiator, ou un preset Harmonie (format <code>harmonie-preset</code>) dont la grille est convertie : degrés en fondamentales, qualité et durée en mesures.</td></tr>
+      <tr><th>Exporter</th><td>Exporte l'arpège en fichier MIDI (SMF format 0) nommé <code>arpeggiator.mid</code>.</td></tr>
+    </tbody>
+  </table>
+
   <h2>Version mobile</h2>
-  <img class="shot" src="screenshots/fr_arpeggiator_mobile.jpg" alt="Écran principal, version mobile">
+  <p>Sur petit écran, la section Transport passe sur plusieurs lignes et la grille des pas défile horizontalement, avec les flèches ‹ et › pour naviguer entre les pas. La barre d'actions reste fixée en bas, avec les mêmes quatre boutons.</p>
+  <img class="shot" src="screenshots/fr_arpeggiator_mobile.jpg" alt="Écran principal, version mobile, en thème sombre">
+
   <footer>Généré le 2026-12-16 — MC4Spam</footer>
 </main>
 </body>

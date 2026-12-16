@@ -27,21 +27,71 @@
 <main>
   <header><a class="back" href="es_index.html">← Volver al índice</a></header>
   <h1>Pantalla principal</h1>
-  <p class="lead">Arpeggiator es un arpegiador por pasos en una sola página: se define una cuadrícula de acordes, se configura cada paso (altura, octava, duración y tres flags T/R/G) y se inicia la reproducción. El acorde en curso se arpegia según el orden elegido (ascendente, descendente, aleatorio, etc.); la cuadrícula se repite en bucle, un acorde por compás. Selector de idioma (4 idiomas: FR / EN / ES / DE) y ayuda integrada en la cabecera.</p>
-  <img class="shot" src="screenshots/es_arpeggiator.jpg" alt="Pantalla principal">
-  <h2>Elementos de la interfaz</h2>
+  <p class="lead">Arpeggiator es un arpegiador por pasos que cabe en una sola página. Se define una cuadrícula de acordes, se configura cada paso (altura, octava, duración y tres flags T / R / G) y se inicia la reproducción. El acorde en curso se arpegia según el orden elegido (ascendente, descendente, aleatorio, etc.); la cuadrícula se repite en bucle y cada acorde dura el número de compases que indique la columna Compases. La cabecera contiene el título, el botón « i » que abre la ventana de ayuda y la bandera del selector de idioma.</p>
+  <img class="shot" src="screenshots/es_arpeggiator.jpg" alt="Pantalla principal de Arpeggiator en tema oscuro">
+
+  <h2>Transporte</h2>
+  <p>El panel de transporte agrupa todos los ajustes globales de reproducción. Los valores se guardan automáticamente en el navegador y se incluyen en el archivo exportado con Guardar.</p>
   <table class="ui">
     <tbody>
-      <tr><th>Cabecera</th><td>Título « Arpeggiator », botón de ayuda redondo (i) y selector de idioma redondo (bandera).</td></tr>
-      <tr><th>Sección Transporte</th><td>Panel con todos los ajustes de reproducción: BPM, Compás (3/4, 4/4, 5/8, 7/8), Pasos por compás, Velocidad (1/4 a 1/32, incluidos tresillos), Orden del arpegio (Ascendente, Descendente, Asc-Desc, Desc-Asc, En orden tocado, Aleatorio, Acorde), Octavas, Swing y Volumen (slider).</td></tr>
-      <tr><th>Cuadrícula de acordes</th><td>Una fila compacta por acorde: fundamental, calidad (maj, min, maj7, …), octava, <strong>Compases</strong> (duración del acorde en compases: 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4, ajustada a valores musicales) y vista previa de las notas. Un botón redondo + a la derecha añade un acorde tras la fila. A partir de la 2.ª fila, un botón redondo − elimina la fila. El acorde en reproducción queda resaltado en el color de acento.</td></tr>
-      <tr><th>Cuadrícula de pasos</th><td>Siete filas apiladas: PASOS (on/off por paso), PITCH, OCTAVA, DURACIÓN (sliders verticales con botón de dado « aleatorio » para aleatorizar toda la fila), y después LIGADO (T), NOTA ALEATORIA (R) y GLIDE (G), una fila por flag con un botón de color por paso. Arrastra verticalmente en un slider para ajustar el valor; doble clic lo restablece. Las flechas ‹ › aparecen cuando la cuadrícula desborda horizontalmente.</td></tr>
-      <tr><th>Barra de acciones fija inferior</th><td>Siempre visible: botón Reproducir / Parar (el texto sigue al estado), Guardar (exporta los ajustes en JSON), Importar (carga un .json de Arpeggiator o un preset de Harmonie, cuya cuadrícula de acordes se convierte) y Exportar (exporta el patrón en MIDI).</td></tr>
+      <tr><th>BPM</th><td>Campo numérico o slider. Tipo: entero. Rango: 50 a 220. Defecto: 110. Efecto: tempo de la reproducción en pulsaciones por minuto.</td></tr>
+      <tr><th>Compás</th><td>Desplegable. Valores: 3/4, 4/4, 5/8, 7/8. Defecto: 4/4. Efecto: número y tipo de pulsaciones por compás; determina la duración de un compás y la de cada acorde.</td></tr>
+      <tr><th>Pasos por compás</th><td>Campo numérico. Rango: 1 a 48. Efecto: cuántos pasos de la cuadrícula de pasos se tocan en cada compás.</td></tr>
+      <tr><th>Velocidad</th><td>Desplegable. Valores: 1/4, 1/8, 1/16, 1/32, junto con sus versiones en tresillos. Efecto: subdivisión de cada paso. Los tresillos reparten tres notas en el valor de dos.</td></tr>
+      <tr><th>Orden</th><td>Desplegable. Valores: Ascendente, Descendente, Asc-Desc, Desc-Asc, En orden tocado, Aleatorio, Acorde. Defecto: Ascendente. Efecto: orden en que se recorren las notas del acorde. « Acorde » toca todas las notas a la vez; « Aleatorio » usa la semilla del motor para que la exportación sea reproducible.</td></tr>
+      <tr><th>Octavas</th><td>Campo numérico. Rango: 1 a 4. Defecto: 1. Efecto: número de octavas que se apilan sobre el acorde antes de volver al inicio del arpegio.</td></tr>
+      <tr><th>Swing</th><td>Slider. Rango: 0 a 0,6, paso 0,05. Defecto: 0. Efecto: retrasa los pasos pares para crear un groove; 0 significa reparto recto.</td></tr>
+      <tr><th>Volumen</th><td>Slider horizontal. Rango: 0 a 100. Efecto: nivel de salida de la reproducción. No afecta a los datos del archivo MIDI exportado.</td></tr>
     </tbody>
   </table>
+
+  <h2>Cuadrícula de acordes</h2>
+  <p>La cuadrícula de acordes contiene una fila por acorde. La reproducción recorre las filas en orden y vuelve a la primera al terminar la última. El acorde actual queda enmarcado en dorado.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>Índice</th><td>Número de la fila, solo lectura. Efecto: posición del acorde en la secuencia.</td></tr>
+      <tr><th>Fundamental</th><td>Desplegable de 12 notas (Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si). Defecto: Do. Efecto: nota raíz del acorde.</td></tr>
+      <tr><th>Calidad</th><td>Desplegable. Valores: maj, min, maj7, min7, dom7, dim, aug, sus2, sus4, add9, maj9, min9. Defecto: maj. Efecto: tipo de acorde que se construye sobre la fundamental.</td></tr>
+      <tr><th>Oct</th><td>Campo numérico. Rango: 1 a 6. Efecto: octava en la que se sitúa la fundamental.</td></tr>
+      <tr><th>Compases</th><td>Desplegable. Valores: 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4. Defecto: 1. Efecto: duración del acorde en compases.</td></tr>
+      <tr><th>Vista previa</th><td>Texto de solo lectura con las notas resultantes del acorde. Se actualiza al cambiar fundamental, calidad u octava.</td></tr>
+      <tr><th>+</th><td>Botón redondo. Efecto: añade un acorde a continuación de la fila.</td></tr>
+      <tr><th>−</th><td>Botón redondo. Efecto: elimina la fila. Está oculto en la primera fila, que siempre debe existir.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cuadrícula de pasos</h2>
+  <p>La cuadrícula de pasos tiene siete filas apiladas. Cada columna corresponde a un paso. Hacer clic en el título de una fila la conmuta por completo. Arrastrar verticalmente sobre un valor lo ajusta, y un doble clic lo restablece. Si la cuadrícula es más ancha que la pantalla, aparecen las flechas ‹ › para desplazarla.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>PASOS</th><td>Fila de interruptores on/off. Defecto: activado. Efecto: un paso desactivado produce silencio en ese instante.</td></tr>
+      <tr><th>PITCH</th><td>Fila de sliders verticales. Rango: −7 a +7 (grados de la escala del acorde). Defecto: 0. Efecto: desplaza la altura del paso.</td></tr>
+      <tr><th>OCTAVA</th><td>Fila de sliders verticales. Rango: −2 a +2. Defecto: 0. Efecto: desplaza el paso en octavas.</td></tr>
+      <tr><th>DURACIÓN</th><td>Fila de sliders verticales con valores musicales ajustados (por ejemplo, 1/16, 1/8, con puntillo o tresillo). Defecto: la subdivisión elegida en Velocidad. Efecto: longitud de la nota del paso.</td></tr>
+      <tr><th>LIGADO (T)</th><td>Fila de flags. Defecto: desactivado. Efecto: el paso se liga al anterior sin nuevo ataque.</td></tr>
+      <tr><th>NOTA ALEATORIA (R)</th><td>Fila de flags. Defecto: desactivado. Efecto: el paso toma una nota al azar del acorde en lugar de la siguiente del orden.</td></tr>
+      <tr><th>GLIDE (G)</th><td>Fila de flags. Defecto: desactivado. Efecto: la altura se desliza de forma continua desde la nota del paso anterior.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Barra de acciones</h2>
+  <p>La barra de acciones está fija en la parte inferior de la pantalla y siempre es visible, incluso con la cuadrícula desplazada.</p>
+  <table class="ui">
+    <tbody>
+      <tr><th>Reproducir / Parar</th><td>Botón. El texto cambia según el estado. Efecto: inicia o detiene la secuencia; los pasos se iluminan al ritmo del BPM.</td></tr>
+      <tr><th>Guardar</th><td>Botón. Efecto: descarga el archivo arpeggiator-settings.json con todos los ajustes.</td></tr>
+      <tr><th>Importar</th><td>Botón. Acepta un JSON de Arpeggiator o un preset de Harmonie, cuya cuadrícula de acordes se convierte automáticamente.</td></tr>
+      <tr><th>Exportar</th><td>Botón. Efecto: descarga el patrón como archivo arpeggiator.mid (MIDI estándar).</td></tr>
+    </tbody>
+  </table>
+  <p>Los ajustes se guardan automáticamente en el almacenamiento local del navegador bajo la clave <code>arpeggiator.v1</code>.</p>
+
+  <h2>Ventana de ayuda</h2>
+  <p>El botón « i » de la cabecera abre una ventana de ayuda con recordatorios de uso, la explicación de los flags T, R y G y un botón « Documentación completa → ». Su contenido detallado está en la página <a href="es_aide-popover.html">Ventana de ayuda</a>.</p>
+
   <h2>Versión móvil</h2>
+  <img class="shot" src="screenshots/es_arpeggiator.jpg" alt="Pantalla principal en escritorio">
   <img class="shot" src="screenshots/es_arpeggiator_mobile.jpg" alt="Pantalla principal en versión móvil">
-  <p>En pantalla estrecha, la cuadrícula de acordes se simplifica para caber en el ancho disponible, y la barra de acciones inferior ocupa todo el ancho de la pantalla para que los cuatro botones sigan accesibles con el pulgar.</p>
   <footer>Generado el 2026-12-16 — MC4Spam</footer>
 </main>
 </body>

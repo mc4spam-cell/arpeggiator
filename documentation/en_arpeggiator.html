@@ -3,46 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Main screen — Arpeggiator — Documentation</title>
+<title>Arpeggiator — Full Guide</title>
 <style>
-  :root { --bg: #0f1114; --panel: #1a1d23; --panel2: #22262e; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f38; --accent: #d4a658; --accent-ink: #0f1114; --link: #e6c07b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
-  header a.back { font-size: 13px; color: var(--muted); text-decoration: none; }
-  header a.back:hover { color: var(--accent); }
-  h1 { font-size: 28px; margin: 12px 0 4px; letter-spacing: -.01em; }
-  h2 { font-size: 18px; margin: 28px 0 10px; }
-  .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-  .shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 24px; display: block; }
-  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; background: var(--panel2); border: 1px solid var(--line); }
-  table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 14px; }
-  table.ui th { width: 30%; color: var(--text); font-weight: 600; background: var(--panel); }
-  table.ui td { color: var(--muted); }
-  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
-  a { color: var(--link); }
+:root{--bg:#0f1114;--panel:#1a1d23;--panel2:#22262e;--text:#e5e7eb;--muted:#9ca3af;--line:#2a2f38;--accent:#d4a658;--accent-ink:#0f1114;--link:#e6c07b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+header{padding:16px 24px;border-bottom:1px solid var(--line)}
+header a{color:var(--link);text-decoration:none}
+main{max-width:960px;margin:0 auto;padding:24px}
+h1{color:var(--accent);margin:8px 0 4px}
+h2{color:var(--text);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:40px}
+a{color:var(--link)}
+.lead{color:var(--muted)}
+.shot{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px}
+table.ui{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+table.ui th,table.ui td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ui th{background:var(--panel2);width:30%}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:32px 0;border-top:1px solid var(--line);margin-top:48px}
 </style>
 </head>
 <body>
+<header><a class="back" href="en_index.html">← Back to Documentation Index</a></header>
 <main>
-  <header><a class="back" href="index.html">← Change language</a></header>
-  <h1>Main screen</h1>
-  <p class="lead">Arpeggiator is a step arpeggiator that fits on a single page: you define a grid of chords, set each step (pitch, octave, duration, and three flags T / R / G), then start playback. The current chord is arpeggiated according to the chosen order (up, down, random, etc.); the grid loops, and each chord lasts one bar. The « i » button opens the help, and the flag changes the language (FR / EN / ES / DE).</p>
-  <img class="shot" src="screenshots/en_arpeggiator.jpg" alt="Main screen">
-  <h2>Interface elements</h2>
-  <table class="ui">
-    <tbody>
-      <tr><th>Header</th><td>“Arpeggiator” title, Help button (i) and language selector (flag).</td></tr>
-      <tr><th>Transport section</th><td>Panel with all playback settings: BPM, Meter (3/4, 4/4, 5/8, 7/8), Steps per bar, Rate (1/4 to 1/32 including triplets), Order (Up, Down, Up-Down, Down-Up, As played, Random, Chord), Octaves, Swing and Volume.</td></tr>
-      <tr><th>Chord grid</th><td>One row per chord: root, quality (maj, min, maj7, …), octave, <strong>Bars</strong> (duration of the chord in bars: 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4), and a note preview. The + button on the right adds a chord; the − button deletes a row, starting from the 2nd (the 1st row has no −).</td></tr>
-      <tr><th>Step grid</th><td>Seven stacked lanes: STEPS (on/off per step), PITCH, OCTAVE, DURATION (vertical sliders, with a “random” button per lane to randomize the whole lane), then TIE (T), RANDOM NOTE (R) and GLIDE (G), one lane per flag. Drag vertically on a slider to set its value; double-click resets it to zero.</td></tr>
-      <tr><th>Fixed bottom action bar</th><td>Always visible: Play / Stop (the label follows the state), Save (exports the settings as JSON), Import (an Arpeggiator JSON file, or a Harmonie preset whose chord grid is converted) and Export (MIDI).</td></tr>
-    </tbody>
-  </table>
-  <h2>Mobile version</h2>
-  <img class="shot" src="screenshots/en_arpeggiator.jpg" alt="Main screen, desktop version">
-  <img class="shot" src="screenshots/en_arpeggiator_mobile.jpg" alt="Main screen, mobile version">
-  <footer>Generated 2026-12-16 — MC4Spam</footer>
+<h1>Arpeggiator — Full Guide</h1>
+<p class="lead">Arpeggiator is a step arpeggiator written in vanilla JavaScript and available in four languages: French, English, Spanish and German. You hold chords defined in a grid, and the engine plays an arpeggio whose shape is set by a step pattern. The application can export the result as a standard MIDI file, and it stores your work both locally in the browser and in a JSON file that you control.</p>
+
+<p>The screen is organised in three working areas and one toolbar. The header at the top contains the title and two round buttons. Below it, the Transport panel holds the global timing and sound settings. The chord grid lists the harmony that the engine walks through. The step grid, the widest area, holds seven stacked lanes that describe how each step of the arpeggio is played. A fixed action bar at the bottom of the window stays visible at all times and provides playback, saving, importing and exporting.</p>
+
+<p>The sections below describe every control in the order in which they appear on screen. Each table has one row per control, with its visible name, its input type, its range of values, its default value and its effect on the arpeggio. Values given as defaults are the values used on a fresh start, before any setting is saved.</p>
+
+<img class="shot" src="screenshots/en_arpeggiator.jpg" alt="Desktop view of the Arpeggiator application">
+
+<h2>Header</h2>
+<p>The header is the strip at the top of the window. It identifies the application and gives access to the two utility functions that are not part of the musical controls: the help window and the language selector.</p>
+<table class="ui">
+  <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>Title "Arpeggiator"</th><td>Text label (left side)</td><td>Fixed text</td><td>Identifies the application. It has no interaction.</td></tr>
+    <tr><th>(i) button</th><td>Round button (right side)</td><td>Click to open, no value</td><td>Opens the Help window, a dialog with reminders, flag explanations and a link to this full guide.</td></tr>
+    <tr><th>Flag button</th><td>Round button (right side)</td><td>FR, EN, ES, DE; current language shown by the flag</td><td>Opens the language selector. Choosing a language switches all interface labels to that language.</td></tr>
+  </tbody>
+</table>
+
+<h2>Transport</h2>
+<p>The Transport panel contains nine controls that set the global tempo, the metre, the rhythmic resolution of the steps, the order in which chord notes are played, the octave span and the overall level. Changing the meter automatically recalculates the number of steps per bar, and this value can then be adjusted by hand.</p>
+<table class="ui">
+  <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>BPM</th><td>Number input</td><td>50 to 220; default 110</td><td>Sets the tempo in beats per minute. It controls how fast the step grid advances during playback.</td></tr>
+    <tr><th>Meter</th><td>Select</td><td>3/4, 4/4, 5/8, 7/8; default 4/4</td><td>Sets the time signature. Choosing a meter sets the Steps per bar value automatically to the matching count for the current Rate.</td></tr>
+    <tr><th>Steps per bar</th><td>Number input</td><td>1 to 48; default 16 for 4/4</td><td>Sets how many steps make up one bar. It is set automatically by the Meter, and it can be overwritten manually when a different subdivision is needed.</td></tr>
+    <tr><th>Rate</th><td>Select</td><td>1/4, 1/8, 1/8T (triplet), 1/16, 1/16T, 1/32, 1/32T; default 1/16</td><td>Sets the duration of one step. Triplet values (T) divide a beat into three instead of two or four.</td></tr>
+    <tr><th>Order</th><td>Select</td><td>Up, Down, Up-Down, Down-Up, As played, Random, Chord; default Up</td><td>Sets the sequence in which the notes of the current chord are visited. Up and Down run through the notes in ascending or descending order; Up-Down and Down-Up go one way and then the other; As played follows the order in which the notes were entered; Random chooses a note at each step; Chord sounds all notes of the chord together.</td></tr>
+    <tr><th>Octaves</th><td>Number input</td><td>1 to 4; default 1</td><td>Sets how many octaves the arpeggio spans in one cycle. With a value of 2 or more, the notes repeat in higher octaves before the cycle restarts.</td></tr>
+    <tr><th>Swing</th><td>Number input</td><td>0 to 0.6, step 0.05; default 0</td><td>Sets the amount of swing applied to the timing of the steps. The value 0 gives straight, evenly spaced steps; higher values delay the off-beat steps.</td></tr>
+    <tr><th>Volume</th><td>Slider</td><td>0 to 100; default 80</td><td>Sets the master output level. The slider drives a master gain stage that applies to all notes. Drag vertically to change the value and double-click to return to 80.</td></tr>
+  </tbody>
+</table>
+
+<h2>Chord grid</h2>
+<p>The chord grid holds one row per chord. Playback walks through the rows from top to bottom, and each row lasts the number of bars set in its Bars column. The grid is the harmonic source of the arpeggio, while the step grid below it decides how each note of these chords is played. The chord currently sounding is outlined in gold, so you can follow the progression while it plays.</p>
+<table class="ui">
+  <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>Index number</th><td>Read-only label</td><td>1, 2, 3 and so on, in order</td><td>Gives the position of the chord in the progression. It updates automatically when rows are added or removed.</td></tr>
+    <tr><th>Root</th><td>Select</td><td>The 12 chromatic notes: C, C#, D, D#, E, F, F#, G, G#, A, A#, B</td><td>Sets the root note of the chord.</td></tr>
+    <tr><th>Quality</th><td>Select</td><td>maj, min, maj7, min7, dom7, dim, aug, sus2, sus4, add9, maj9, min9</td><td>Sets the chord type built on the root. It determines which intervals form the notes of the chord.</td></tr>
+    <tr><th>Oct</th><td>Number input</td><td>1 to 6; default 4</td><td>Sets the absolute octave in which the chord is built.</td></tr>
+    <tr><th>Bars</th><td>Select</td><td>1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4 (bars); see note</td><td>Sets how many bars the chord lasts before playback moves to the next row. The values are snapped to these eight musical durations.</td></tr>
+    <tr><th>Note preview</th><td>Text, read-only</td><td>Generated from Root, Quality and Oct</td><td>Lists the notes that the current chord contains, so you can check the voicing before playing it.</td></tr>
+    <tr><th>+ button</th><td>Button</td><td>Click, no value</td><td>Adds a new chord row directly below the current one.</td></tr>
+    <tr><th>− button</th><td>Button</td><td>Click, no value; hidden on row 1</td><td>Deletes the chord on that row. It is not shown on the first row, so the progression always keeps at least one chord.</td></tr>
+  </tbody>
+</table>
+
+<h2>Step grid</h2>
+<p>The step grid contains seven stacked lanes, with one column per step. Each column is one step of the arpeggio, and the lanes below describe the on/off state, the pitch, the octave, the duration and three articulation flags for that step. Lanes that are sliders can be set by a vertical drag, and double-clicking resets them. When the grid is wider than the window, the ‹ and › arrows appear so you can scroll it horizontally.</p>
+<table class="ui">
+  <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>STEPS (lane)</th><td>On/off button per step</td><td>On or off; default on</td><td>Turns a step on or off. An off step produces silence, so it keeps its place in the pattern without sounding.</td></tr>
+    <tr><th>PITCH (lane)</th><td>Vertical slider per step</td><td>−7 to +7 semitones around the current degree; default 0</td><td>Moves the note of that step up or down from the arpeggio note. A value of 0 plays the arpeggio note unchanged.</td></tr>
+    <tr><th>OCTAVE (lane)</th><td>Vertical slider per step</td><td>−2 to +2 octaves; default 0</td><td>Shifts the note of that step by whole octaves.</td></tr>
+    <tr><th>DURATION (lane)</th><td>Vertical slider per step, snapped</td><td>8 values: 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4 (in step units); default 1</td><td>Sets how long the note of that step sounds, measured in steps. The slider snaps to the eight values.</td></tr>
+    <tr><th>Random dice (on PITCH, OCTAVE and DURATION)</th><td>Button</td><td>Click, no value</td><td>Randomises the whole lane it belongs to with new values across that lane's range.</td></tr>
+    <tr><th>TIE (T) lane</th><td>On/off per step</td><td>On or off; default off</td><td>When on, the note is extended from the previous step without a new attack. This is a legato tie.</td></tr>
+    <tr><th>RANDOM NOTE (R) lane</th><td>On/off per step</td><td>On or off; default off</td><td>When on, the step plays a random note of the current chord instead of the next note of the order.</td></tr>
+    <tr><th>GLIDE (G) lane</th><td>On/off per step</td><td>On or off; default off</td><td>When on, the pitch slides from the previous note to the note of this step, as a portamento.</td></tr>
+    <tr><th>Lane title</th><td>Clickable label</td><td>Click to toggle all steps of that lane</td><td>Switches every step of the lane on or off in one action, so a whole flag can be applied or cleared quickly.</td></tr>
+    <tr><th>Slider reset</th><td>Gesture on a slider</td><td>Double-click</td><td>Resets the slider of that step to its default value.</td></tr>
+    <tr><th>‹ and › arrows</th><td>Buttons</td><td>Visible only when the grid overflows horizontally</td><td>Scroll the step grid left or right to reach steps that are outside the visible area.</td></tr>
+  </tbody>
+</table>
+
+<h2>Action bar</h2>
+<p>The action bar is fixed at the bottom of the window and is always visible, whatever the scroll position. It holds four equal buttons. The bar is the only place where playback is started and stopped and where files are exchanged with your computer.</p>
+<table class="ui">
+  <thead><tr><th>Control</th><th>Type</th><th>Values / default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><th>Play / Stop</th><td>Button</td><td>Label follows the state: Play when stopped, Stop when running</td><td>Starts playback from the first row of the chord grid, or stops it. During playback each chord lasts one bar and the grid loops.</td></tr>
+    <tr><th>Save</th><td>Button</td><td>Click, no value</td><td>Downloads a file named <code>arpeggiator-settings.json</code> containing the full state of the application, including the Transport settings, the chord grid and the step grid.</td></tr>
+    <tr><th>Import</th><td>Button</td><td>Opens a file picker</td><td>Loads a settings file. It accepts an Arpeggiator JSON file, or a Harmonie preset (format <code>harmonie-preset</code>). A Harmonie preset is converted to the chord grid: its degrees become roots, its chord qualities are mapped to the quality list, and its bar durations are mapped to the Bars values.</td></tr>
+    <tr><th>Export</th><td>Button</td><td>Click, no value</td><td>Exports the current arpeggio as a standard MIDI file (SMF format 0) named <code>arpeggiator.mid</code>.</td></tr>
+  </tbody>
+</table>
+<p>Every change made with any control above is also saved automatically in the browser's local storage, under the key <code>arpeggiator.v1</code>. The Save and Import buttons are therefore a way to move settings between browsers or to keep named copies, not a requirement for keeping your work.</p>
+
+<h2>Mobile version</h2>
+<p>On a narrow screen the same application is shown in a compact layout. The header, the Transport panel, the chord grid, the step grid and the action bar are all still present, and they are arranged to fit the smaller width. The step grid is scrolled horizontally with the ‹ and › arrows when it does not fit. The screenshot below shows this layout.</p>
+<img class="shot" src="screenshots/en_arpeggiator_mobile.jpg" alt="Mobile view of the Arpeggiator application">
+
+<footer>Generated 2026-12-16 — MC4Spam</footer>
 </main>
 </body>
 </html>
