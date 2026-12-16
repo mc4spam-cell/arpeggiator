@@ -551,7 +551,7 @@
         ${durHtml}
         <span class="hint" style="margin:0; font-variant-numeric: tabular-nums">${buildChord(c.root, c.quality, c.octave).map(m => NOTE_NAMES[m % 12]).join(" ")}</span>
         <button class="rnd add" title="${T("add_chord")}" aria-label="${T("add_chord")}">+</button>
-        ${i === 0 ? "" : `<button class="rnd del" title="${T("delete_title")}" aria-label="${T("delete_title")}">−</button>`}
+        <button class="rnd del" title="${T("delete_title")}" aria-label="${T("delete_title")}" ${i === 0 ? 'style="visibility:hidden"' : ""}>−</button>
       `;
       row.querySelector(".root").addEventListener("change", (e) => {
         c.root = +e.target.value; renderChordList(); renderChordNotes();
