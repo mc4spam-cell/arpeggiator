@@ -1,4 +1,4 @@
-// Application Arpegiator : DOM, audio WebAudio, clavier à l'écran, export MIDI.
+// Application Arpeggiator : DOM, audio WebAudio, clavier à l'écran, export MIDI.
 // Le moteur pur est dans engine.js. On reste sans dépendance ni étape de build.
 
 (function () {
@@ -27,7 +27,7 @@
   // --- Persistance ------------------------------------------------------------
   // Tout l'état sauf les champs transitoires est sauvé dans localStorage à chaque
   // interaction. Au chargement, l'état sauvé écrase les valeurs par défaut.
-  const STORE = 'arpegiator.v1';
+  const STORE = 'arpeggiator.v1';
   function save() {
     try {
       const { playing, chordIdx, lastFreq, playCounter, ...persist } = state;
@@ -36,7 +36,12 @@
   }
   function load() {
     try {
-      const raw = localStorage.getItem(STORE);
+      // Migration transparente depuis l'ancien nom (arpegiator → arpeggiator).
+      let raw = localStorage.getItem(STORE);
+      if (!raw) {
+        const old = localStorage.getItem('arpegiator.v1');
+        if (old) { localStorage.setItem(STORE, old); localStorage.removeItem('arpegiator.v1'); raw = old; }
+      }
       if (raw) Object.assign(state, JSON.parse(raw));
     } catch (_) { /* contenu corrompu : on garde les défauts */ }
   }
@@ -178,7 +183,7 @@
     const blob = new Blob([bytes], { type: "audio/midi" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "arpegiator.mid";
+    a.download = "arpeggiator.mid";
     a.click();
     URL.revokeObjectURL(a.href);
   }
@@ -190,12 +195,12 @@
     const blob = new Blob([JSON.stringify(persist, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "arpegiator-settings.json";
+    a.download = "arpeggiator-settings.json";
     a.click();
     URL.revokeObjectURL(a.href);
   }
 
-  // Convertit une grille Harmonie en liste d'accords arpegiator (root pc, quality, octave, duration bars).
+  // Convertit une grille Harmonie en liste d'accords arpeggiator (root pc, quality, octave, duration bars).
   function chordsFromHarmonie(preset) {
     const tonicStr = (preset.general && preset.general.tonic) || "C";
     const LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -220,7 +225,7 @@
     reader.onload = () => {
       try {
         const loaded = JSON.parse(reader.result);
-        // Format Harmonie : on en extrait la grille d'accords, les autres réglages arpegiator restent inchangés.
+        // Format Harmonie : on en extrait la grille d'accords, les autres réglages arpeggiator restent inchangés.
         if (loaded && loaded.format === "harmonie-preset") {
           const chords = chordsFromHarmonie(loaded);
           if (!chords.length) { alert(T("load_settings_bad")); return; }

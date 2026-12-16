@@ -1,4 +1,4 @@
-# Arpegiator
+# Arpeggiator
 
 Arpégiateur à pas, dans l'esprit visuel de Harmonie. Application web locale, sans dépendance et sans étape de compilation.
 

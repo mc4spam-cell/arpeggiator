@@ -4,7 +4,7 @@
   const add = window.__i18nAdd;
 
   add('fr', {
-    "app.title": "Arpegiator",
+    "app.title": "Arpeggiator",
     "app.subtitle": "Arpégiateur à pas — tenez des notes au clavier, lancez.",
     "transport": "Transport",
     "pas": "Pas",
@@ -66,7 +66,7 @@
   });
 
   add('en', {
-    "app.title": "Arpegiator",
+    "app.title": "Arpeggiator",
     "app.subtitle": "Step arpeggiator — hold notes on the keyboard, press play.",
     "transport": "Transport",
     "pas": "Steps",
@@ -128,7 +128,7 @@
   });
 
   add('es', {
-    "app.title": "Arpegiator",
+    "app.title": "Arpeggiator",
     "app.subtitle": "Arpegiador por pasos — mantén notas en el teclado, pulsa reproducir.",
     "transport": "Transporte",
     "pas": "Pasos",
@@ -159,7 +159,7 @@
   });
 
   add('de', {
-    "app.title": "Arpegiator",
+    "app.title": "Arpeggiator",
     "app.subtitle": "Schritt-Arpeggiator — Noten auf der Tastatur halten, Abspielen drücken.",
     "transport": "Transport",
     "pas": "Schritte",

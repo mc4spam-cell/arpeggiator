@@ -1,4 +1,4 @@
-// Moteur Arpegiator : pur, sans DOM, testable dans Node.
+// Moteur Arpeggiator : pur, sans DOM, testable dans Node.
 // Entrée  : des notes MIDI tenues (l'accord) + un motif de pas + des options.
 // Sortie  : une liste d'événements {t, dur, pitch, vel} en noires.
 

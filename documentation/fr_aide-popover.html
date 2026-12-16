@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fenêtre d'aide — Arpegiator — Documentation</title>
+<title>Fenêtre d'aide — Arpeggiator — Documentation</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #22242a; background: #f5f3ee; }
@@ -29,28 +29,33 @@
   .lang-card .flag { font-size: 36px; }
   footer { margin-top: 48px; color: #9399a3; font-size: 12px; text-align: center; }
   a { color: #b77d12; }
+  .btn-doc { display: inline-block; background: #b77d12; color: #ffffff; font-weight: 600; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
+  .btn-doc:hover { background: #9c690c; }
+  .center { text-align: center; margin: 16px 0 24px; }
 </style>
 </head>
 <body>
 <main>
   <header><a class="back" href="fr_index.html">← Retour à l'index</a></header>
   <h1>Fenêtre d'aide</h1>
-  <p class="lead">Fenêtre modale ouverte depuis le bouton « i » de l'en-tête. Elle rappelle comment manipuler les sliders et détaille le rôle des trois flags T / R / G.</p>
+  <p class="lead">Fenêtre modale ouverte depuis le bouton « i » de l'en-tête. Elle rappelle comment manipuler les sliders, détaille le rôle des trois flags T / R / G et donne accès à la documentation complète.</p>
   <img class="shot" src="screenshots/fr_aide-popover.jpg" alt="Fenêtre d'aide">
   <h2>Contenu</h2>
   <table class="ui">
     <tbody>
-      <tr><th>Titre « Aide » + bouton ✕</th><td>Barre d'en-tête de la fenêtre modale ; ✕ ferme la fenêtre (Échap ou clic sur le fond également).</td></tr>
+      <tr><th>Titre « Aide » + bouton ✕</th><td>Barre d'en-tête de la fenêtre modale ; ✕ ferme la fenêtre.</td></tr>
       <tr><th>Mode d'emploi des sliders</th><td>Glisser verticalement dans un slider : régler la valeur. Double-clic : remettre à zéro.</td></tr>
       <tr><th>Flag T — Tenue</th><td>La note du pas précédent se prolonge sur ce pas, sans nouvelle attaque (comme une liaison en notation musicale).</td></tr>
       <tr><th>Flag R — Aléatoire</th><td>À chaque passage, le moteur tire une note au hasard dans l'accord courant au lieu de suivre l'ordre d'arpège.</td></tr>
       <tr><th>Flag G — Glide</th><td>La hauteur monte ou descend en pente continue depuis la note du pas précédent (portamento / slide).</td></tr>
-      <tr><th>Rappel lecture</th><td>Chaque accord dure une mesure et la grille boucle.</td></tr>
+      <tr><th>Rappel lecture</th><td>En lecture, chaque accord dure une mesure et la grille boucle.</td></tr>
+      <tr><th>Bouton « Documentation complète → »</th><td>Bouton orange centré, en bas du contenu. Il ouvre la documentation dans la langue courante, dans un nouvel onglet.</td></tr>
+      <tr><th>Pied de la fenêtre</th><td>Auteur (MC4Spam) et date de dernière mise à jour.</td></tr>
     </tbody>
   </table>
+  <div class="center"><a class="btn-doc" href="fr_arpeggiator.html" target="_blank" rel="noopener">Documentation complète →</a></div>
   <h2>Version mobile</h2>
   <img class="shot" src="screenshots/fr_aide-popover_mobile.jpg" alt="Fenêtre d'aide, version mobile">
-  <p>Sur petit écran, la fenêtre d'aide occupe presque toute la largeur de l'écran et reste lisible sans zoom ; les explications des flags T / R / G sont présentées sous forme de liste verticale, et la barre d'actions en bas de l'application occupe toute la largeur.</p>
   <footer>Généré le 2026-12-16 — MC4Spam</footer>
 </main>
 </body>

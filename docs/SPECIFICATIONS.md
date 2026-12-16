@@ -1,4 +1,4 @@
-# Spécifications — Arpegiator
+# Spécifications — Arpeggiator
 
 Version initiale.
 
@@ -43,7 +43,7 @@ Un sélecteur `Source` choisit d'où vient l'accord :
 
 - **Clavier à l'écran** : comportement par défaut.
 - **Grille Harmonie** : la page est ouverte avec `#data=<base64(JSON)>` dans l'URL. Le JSON contient `{bpm, meter, stepsPerBar, chords:[{name, notes, beats}]}`. Au chargement, BPM et nombre de pas sont pré-réglés ; un sélecteur « Accord » permet de parcourir la grille.
-- **Harmonie (live)** : l'accord est poussé par un appel externe à `window.Arpegiator.setChord(notes)` (notes MIDI entières). Un tableau vide stoppe l'arpège. L'API publique expose aussi `play()`, `stop()` et `setBpm(bpm)`.
+- **Harmonie (live)** : l'accord est poussé par un appel externe à `window.Arpeggiator.setChord(notes)` (notes MIDI entières). Un tableau vide stoppe l'arpège. L'API publique expose aussi `play()`, `stop()` et `setBpm(bpm)`.
 
 ## 6. Moteur
 

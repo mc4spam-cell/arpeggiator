@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hilfefenster — Arpegiator — Dokumentation</title>
+<title>Hilfefenster — Arpeggiator — Dokumentation</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #22242a; background: #f5f3ee; }
@@ -35,18 +35,19 @@
 <main>
   <header><a class="back" href="de_index.html">← Zurück zum Index</a></header>
   <h1>Hilfefenster</h1>
-  <p class="lead">Modales Fenster, das über den Button „i“ in der Kopfzeile geöffnet wird. Es erklärt, wie man die Slider bedient, beschreibt die Bedeutung der drei Flags T / R / G und zeigt den Autor sowie das Datum der letzten Veröffentlichung an.</p>
+  <p class="lead">Modales Fenster, das über den Button „i“ in der Kopfzeile geöffnet wird. Es erklärt bei den Slidern die Bedienung, beschreibt die drei Flags T / R / G und enthält einen Button zur vollständigen Dokumentation sowie Angaben zu Autor und Datum.</p>
   <img class="shot" src="screenshots/de_aide-popover.jpg" alt="Hilfefenster">
   <h2>Inhalt</h2>
   <table class="ui">
     <tbody>
-      <tr><th>Titel „Hilfe“ + Button ✕</th><td>Kopfleiste des modalen Fensters; ✕ schließt das Fenster (ebenso Esc oder Klick auf den Hintergrund).</td></tr>
-      <tr><th>Bedienung der Slider</th><td>Vertikal im Slider ziehen: Wert einstellen. Doppelklick: auf null zurücksetzen.</td></tr>
-      <tr><th>Flag T — Bindung</th><td>Die Note des vorherigen Schritts wird auf diesem Schritt weitergehalten, ohne neuen Anschlag (wie eine Haltebogen-Bindung in der Notation).</td></tr>
-      <tr><th>Flag R — Zufallsnote</th><td>Bei jedem Durchlauf wählt die Engine eine Note zufällig aus dem aktuellen Akkord, statt der Arpeggio-Reihenfolge zu folgen.</td></tr>
-      <tr><th>Flag G — Glide</th><td>Die Tonhöhe gleitet kontinuierlich von der Note des vorherigen Schritts zur Note dieses Schritts (Portamento / Slide).</td></tr>
+      <tr><th>Titel „Hilfe“ + Button ✕</th><td>Kopfleiste des modalen Fensters; ✕ schließt das Fenster (ebenso die Taste Esc oder ein Klick auf den Hintergrund).</td></tr>
+      <tr><th>Bedienung der Slider</th><td>Vertikal im Slider ziehen: Wert einstellen. Doppelklick: auf den Ausgangswert zurücksetzen.</td></tr>
+      <tr><th>Flag T — Bindung</th><td>Die Note des vorherigen Schritts wird auf diesem Schritt weitergehalten, ohne neuen Anschlag (wie eine Haltebindung in der Notation).</td></tr>
+      <tr><th>Flag R — Zufallsnote</th><td>Bei jedem Durchlauf wählt der Motor eine Note zufällig aus dem aktuellen Akkord, statt der Reihenfolge des Arpeggios zu folgen.</td></tr>
+      <tr><th>Flag G — Glide</th><td>Die Tonhöhe gleitet stufenlos von der Note des vorherigen Schritts zur Note dieses Schritts (Portamento / Slide).</td></tr>
       <tr><th>Hinweis zur Wiedergabe</th><td>Jeder Akkord dauert einen Takt, und das Raster wiederholt sich.</td></tr>
-      <tr><th>Fußzeile</th><td>Autor: MC4Spam. Letzte Aktualisierung: Datum der letzten Veröffentlichung, in der aktuellen Sprache angezeigt.</td></tr>
+      <tr><th>Button „Vollständige Dokumentation →“</th><td>Zentrierter oranger Button unter den Hinweisen. Er öffnet die vollständige Dokumentation in der aktuellen Sprache in einem neuen Tab.</td></tr>
+      <tr><th>Fußbereich</th><td>Autor: MC4Spam. Letzte Aktualisierung: 16. Dezember 2026.</td></tr>
     </tbody>
   </table>
   <h2>Mobile Version</h2>

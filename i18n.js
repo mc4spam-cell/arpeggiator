@@ -1,4 +1,4 @@
-// Système multilingue d'Arpegiator. Copié de Harmonie, STORE propre à ce projet.
+// Système multilingue d'Arpeggiator. Copié de Harmonie, STORE propre à ce projet.
 // API : window.i18n.t(key), .setLang(code), .LANGS, .lang, .apply(root), .isRTL().
 // Les éléments statiques utilisent data-i18n="clé" ou data-i18n-attr="attr:clé,…".
 // Les scripts applicatifs écoutent window.addEventListener('langchange', …).
@@ -13,7 +13,7 @@
     { code: 'de', flag: '🇩🇪', name: 'Deutsch' },
   ];
   const RTL = new Set();
-  const STORE = 'arpegiator.lang';
+  const STORE = 'arpeggiator.lang';
   const FALLBACK = 'en';
   const DEFAULT = 'fr';
 
@@ -22,7 +22,11 @@
 
   let current = DEFAULT;
   try {
-    const saved = localStorage.getItem(STORE);
+    let saved = localStorage.getItem(STORE);
+    if (!saved) { // migration arpegiator → arpeggiator
+      const old = localStorage.getItem('arpegiator.lang');
+      if (old) { localStorage.setItem(STORE, old); localStorage.removeItem('arpegiator.lang'); saved = old; }
+    }
     if (saved && LANGS.find(l => l.code === saved)) current = saved;
   } catch (e) { /* stockage indisponible */ }
 

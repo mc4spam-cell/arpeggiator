@@ -1,4 +1,4 @@
-# Consignes pour travailler sur Arpegiator
+# Consignes pour travailler sur Arpeggiator
 
 Voir `docs/README.md` et `docs/SPECIFICATIONS.md`. Ce fichier réunit les décisions à respecter dans toute modification.
 

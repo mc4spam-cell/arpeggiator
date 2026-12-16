@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hauptbildschirm — Arpeggiator — Dokumentation</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #22242a; background: #f5f3ee; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header a.back { font-size: 13px; color: #6b7079; text-decoration: none; }
+  header a.back:hover { color: #b77d12; }
+  h1 { font-size: 28px; margin: 12px 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  .lead { color: #6b7079; margin: 0 0 24px; font-size: 15px; }
+  .shot { width: 100%; border: 1px solid #dcd8ce; border-radius: 10px; margin: 16px 0 24px; display: block; }
+  table.ui { width: 100%; border-collapse: collapse; margin: 8px 0 24px; }
+  table.ui th, table.ui td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid #dcd8ce; font-size: 14px; }
+  table.ui th { width: 30%; color: #22242a; font-weight: 600; background: #ffffff; }
+  table.ui td { color: #44464d; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 32px; }
+  .card { display: block; background: #ffffff; border: 1px solid #dcd8ce; border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; }
+  .card:hover { border-color: #b77d12; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: #6b7079; font-size: 13px; }
+  .lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
+  .lang-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; background: #ffffff; border: 1px solid #dcd8ce; border-radius: 12px; text-decoration: none; color: inherit; font-size: 15px; }
+  .lang-card:hover { border-color: #b77d12; }
+  .lang-card .flag { font-size: 36px; }
+  footer { margin-top: 48px; color: #9399a3; font-size: 12px; text-align: center; }
+  a { color: #b77d12; }
+</style>
+</head>
+<body>
+<main>
+  <header><a class="back" href="de_index.html">← Zurück zum Index</a></header>
+  <h1>Hauptbildschirm</h1>
+  <p class="lead">Arpeggiator ist ein Schritt-Arpeggiator auf einer einzigen Seite: Man legt ein Akkord-Raster fest, stellt jeden Schritt ein (Tonhöhe, Oktave, Dauer und die drei Flags T / R / G) und startet die Wiedergabe. Der aktuelle Akkord wird gemäß der gewählten Reihenfolge (aufwärts, abwärts, zufällig usw.) arpeggiert. Jeder Akkord dauert einen Takt, und das Raster wiederholt sich. Im Kopfbereich befinden sich der Hilfe-Button und die Sprachauswahl (4 Sprachen: FR / EN / ES / DE).</p>
+  <img class="shot" src="screenshots/de_arpeggiator.jpg" alt="Hauptbildschirm">
+  <h2>Elemente der Oberfläche</h2>
+  <table class="ui">
+    <tbody>
+      <tr><th>Kopfzeile</th><td>Titel „Arpeggiator“, runder Hilfe-Button (i) und runder Sprachauswahl-Button (Flagge).</td></tr>
+      <tr><th>Transport-Bereich</th><td>Panel mit allen Wiedergabeparametern: BPM, Takt (3/4, 4/4, 5/8, 7/8), Schritte pro Takt, Unterteilung (1/4 bis 1/32, einschließlich Triolen), Reihenfolge des Arpeggios (Aufwärts, Abwärts, Auf-Ab, Ab-Auf, In Spielreihenfolge, Zufällig, Akkord), Oktaven, Swing und Lautstärke (Slider).</td></tr>
+      <tr><th>Akkord-Raster</th><td>Eine kompakte Zeile pro Akkord: Grundton, Qualität (maj, min, maj7, …), Oktave (Okt), Dauer in Takten („Takte“, gerastet auf 1/4, 1/2, 3/4, 1, 3/2, 2, 3, 4) und Notenvorschau (z. B. C E G). Ein rundes +-Button rechts fügt nach der Zeile einen neuen Akkord ein. Ab der 2. Zeile löscht ein −-Button die Zeile; in der 1. Zeile ist er ausgeblendet. Der gerade spielende Akkord ist mit der Akzentfarbe umrahmt.</td></tr>
+      <tr><th>Schritt-Raster</th><td>Sieben übereinanderliegende Zeilen, eine pro Parameter: SCHRITT (Ein/Aus-Button pro Schritt), TONHÖHE, OKTAVE, DAUER (vertikale Slider mit Button „Zufall“, der die gesamte Zeile zufällig neu setzt), dann BINDUNG (T), ZUFALLSNOTE (R) und GLIDE (G), jeweils mit einem farbigen Button pro Schritt. Vertikal im Slider ziehen, um den Wert einzustellen; Doppelklick setzt auf den Ausgangswert zurück.</td></tr>
+      <tr><th>Feste Aktionsleiste unten</th><td>Immer sichtbar, auf allen Bildschirmen: Abspielen / Stopp (der Text folgt dem Zustand), Speichern (lädt die Einstellungen als JSON-Datei herunter), Importieren (lädt eine Arpeggiator-.json-Datei oder ein Harmonie-Preset, dessen Akkord-Raster übernommen wird) und Exportieren (exportiert das Muster als MIDI).</td></tr>
+    </tbody>
+  </table>
+  <h2>Mobile Version</h2>
+  <img class="shot" style="max-width: 360px;" src="screenshots/de_arpeggiator_mobile.jpg" alt="Hauptbildschirm, mobile Version">
+  <p>Auf dem Smartphone bleibt die untere Aktionsleiste (Abspielen, Speichern, Importieren, Exportieren) über die volle Breite des Bildschirms sichtbar, damit alle vier Buttons mit dem Daumen erreichbar sind.</p>
+  <footer>Erstellt am 2026-12-16 — MC4Spam</footer>
+</main>
+</body>
+</html>
