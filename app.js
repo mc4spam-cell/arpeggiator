@@ -19,7 +19,6 @@
       { root: 0, quality: "maj", octave: 4, duration: 1 },
     ],
     chordIdx: 0,        // accord en cours de lecture.
-    showDuration: false, // afficher le réglage de durée sur chaque ligne d'accord.
     meter: "4/4",
     lastFreq: null,     // dernière fréquence jouée, pour le glide.
     volume: 0.8,        // volume global (0..1), appliqué par un GainNode maître.
@@ -227,7 +226,6 @@
           if (!chords.length) { alert(T("load_settings_bad")); return; }
           state.chords = chords;
           state.chordIdx = 0;
-          state.showDuration = chords.some(c => c.duration !== 1);
           renderChordList();
           renderChordNotes();
           save();
@@ -523,24 +521,14 @@
   function renderChordList() {
     const el = document.getElementById("chord-list");
     el.innerHTML = "";
-    // Bandeau d'options de la grille (bascule d'affichage de la durée).
-    const bar = document.createElement("label");
-    bar.className = "hint";
-    bar.style.margin = "0 0 4px 0";
-    bar.innerHTML = `<input type="checkbox" class="show-dur" ${state.showDuration ? "checked" : ""}> <span data-i18n="show_duration">${T("show_duration")}</span>`;
-    bar.querySelector(".show-dur").addEventListener("change", (e) => {
-      state.showDuration = e.target.checked;
-      renderChordList();
-    });
-    el.appendChild(bar);
     state.chords.forEach((c, i) => {
       if (c.duration == null) c.duration = 1;
       const row = document.createElement("div");
       row.className = "chord-row" + (i === state.chordIdx && state.playing ? " current" : "");
-      const durHtml = state.showDuration ? `
-        <select class="dur" title="${T("duration_title")}">
+      const durHtml = `
+        <select class="dur" title="${T("duration_title")}" style="width:56px">
           ${DURATIONS.map(d => `<option value="${d}" ${d === c.duration ? "selected" : ""}>${DURATION_LABELS[d]}</option>`).join("")}
-        </select>` : "";
+        </select>`;
       row.innerHTML = `
         <span class="idx">${i + 1}</span>
         <select class="root">
