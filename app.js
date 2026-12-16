@@ -15,10 +15,11 @@
     octaves: 1,
     swing: 0,
     pattern: E.defaultPattern(16),
-    chords: [           // liste d'accords de la grille ; chacun = { root (pc), quality, octave }.
-      { root: 0, quality: "maj", octave: 4 },
+    chords: [           // liste d'accords de la grille ; chacun = { root (pc), quality, octave, duration (mesures) }.
+      { root: 0, quality: "maj", octave: 4, duration: 1 },
     ],
     chordIdx: 0,        // accord en cours de lecture.
+    showDuration: false, // afficher le réglage de durée sur chaque ligne d'accord.
     meter: "4/4",
     lastFreq: null,     // dernière fréquence jouée, pour le glide.
     volume: 0.8,        // volume global (0..1), appliqué par un GainNode maître.
@@ -92,6 +93,7 @@
   let nextStepAt = 0;   // en secondes dans l'horloge audio.
   let stepIdx = 0;
   let timer = null;
+  let stepsOnChord = 0; // pas joués sur l'accord courant (pour la durée variable).
 
   function beatsPerStep() { return E.RATES[state.rate] ?? 0.25; }
   function secPerBeat()   { return 60 / state.bpm; }
@@ -105,11 +107,17 @@
       const sw = (stepIdx % 2 === 0) ? state.swing * dt * 0.5 : -state.swing * dt * 0.5;
       nextStepAt += dt + sw;
       stepIdx = (stepIdx + 1) % state.steps;
-      // Fin du cycle : accord suivant.
-      if (stepIdx === 0 && state.chords.length > 1) {
-        state.chordIdx = (state.chordIdx + 1) % state.chords.length;
-        const delay = Math.max(0, (nextStepAt - ctx.currentTime) * 1000);
-        setTimeout(() => { renderChordList(); renderChordNotes(); }, delay);
+      // Avance de l'accord quand le nombre de pas joués atteint sa durée (en pas).
+      if (state.chords.length > 1) {
+        stepsOnChord += 1;
+        const cur = state.chords[state.chordIdx] || {};
+        const needed = Math.max(1, Math.round((cur.duration || 1) * state.steps));
+        if (stepsOnChord >= needed) {
+          state.chordIdx = (state.chordIdx + 1) % state.chords.length;
+          stepsOnChord = 0;
+          const delay = Math.max(0, (nextStepAt - ctx.currentTime) * 1000);
+          setTimeout(() => { renderChordList(); renderChordNotes(); }, delay);
+        }
       }
     }
   }
@@ -144,6 +152,7 @@
     state.playing = true;
     stepIdx = 0;
     state.chordIdx = 0;
+    stepsOnChord = 0;
     state.lastFreq = null;
     state.playCounter = 0;
     nextStepAt = audio().currentTime + 0.05;
@@ -187,11 +196,43 @@
     URL.revokeObjectURL(a.href);
   }
 
+  // Convertit une grille Harmonie en liste d'accords arpegiator (root pc, quality, octave, duration bars).
+  function chordsFromHarmonie(preset) {
+    const tonicStr = (preset.general && preset.general.tonic) || "C";
+    const LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+    const tonicPc = ((LETTER_PC[tonicStr[0]] ?? 0) + (tonicStr[1] === "#" ? 1 : tonicStr[1] === "b" ? -1 : 0) + 12) % 12;
+    const QMAP = { "maj7": "maj7", "maj9": "maj9", "add9": "add9", "sus2": "sus2", "sus4": "sus4", "7sus4": "sus4", "m7": "min7", "m9": "min9" };
+    const BASE = { M: "maj", m: "min", mt: "min", D: "dom7", "ø": "min7", o: "dim", Dl: "dom7" };
+    const snapDur = (bars) => {
+      const opts = [0.5, 1, 1.5, 2];
+      return opts.reduce((best, d) => Math.abs(d - bars) < Math.abs(best - bars) ? d : best, 1);
+    };
+    return (preset.grid || []).map(c => {
+      const localTonicPc = (tonicPc + (c.up || 0) + 12) % 12;
+      const root = (localTonicPc + (c.semis || 0) + 12) % 12;
+      const quality = QMAP[c.q] || BASE[c.t] || "maj";
+      const duration = snapDur((c.beats || 4) / 4);
+      return { root, quality, octave: 4, duration };
+    });
+  }
+
   function importSettings(file) {
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const loaded = JSON.parse(reader.result);
+        // Format Harmonie : on en extrait la grille d'accords, les autres réglages arpegiator restent inchangés.
+        if (loaded && loaded.format === "harmonie-preset") {
+          const chords = chordsFromHarmonie(loaded);
+          if (!chords.length) { alert(T("load_settings_bad")); return; }
+          state.chords = chords;
+          state.chordIdx = 0;
+          state.showDuration = chords.some(c => c.duration !== 1);
+          renderChordList();
+          renderChordNotes();
+          save();
+          return;
+        }
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.pattern) || !Array.isArray(loaded.chords)) {
           alert(T("load_settings_bad"));
           return;
@@ -477,12 +518,29 @@
   }
 
   // Rend la grille d'accords (une ligne par accord, boutons ajout/suppression).
+  const DURATIONS = [0.5, 1, 1.5, 2];
+  const DURATION_LABELS = { 0.5: "1/2", 1: "1", 1.5: "3/2", 2: "2" };
   function renderChordList() {
     const el = document.getElementById("chord-list");
     el.innerHTML = "";
+    // Bandeau d'options de la grille (bascule d'affichage de la durée).
+    const bar = document.createElement("label");
+    bar.className = "hint";
+    bar.style.margin = "0 0 4px 0";
+    bar.innerHTML = `<input type="checkbox" class="show-dur" ${state.showDuration ? "checked" : ""}> <span data-i18n="show_duration">${T("show_duration")}</span>`;
+    bar.querySelector(".show-dur").addEventListener("change", (e) => {
+      state.showDuration = e.target.checked;
+      renderChordList();
+    });
+    el.appendChild(bar);
     state.chords.forEach((c, i) => {
+      if (c.duration == null) c.duration = 1;
       const row = document.createElement("div");
       row.className = "chord-row" + (i === state.chordIdx && state.playing ? " current" : "");
+      const durHtml = state.showDuration ? `
+        <select class="dur" title="${T("duration_title")}">
+          ${DURATIONS.map(d => `<option value="${d}" ${d === c.duration ? "selected" : ""}>${DURATION_LABELS[d]}</option>`).join("")}
+        </select>` : "";
       row.innerHTML = `
         <span class="idx">${i + 1}</span>
         <select class="root">
@@ -494,6 +552,7 @@
         <label class="hint" style="margin:0">${T("oct_label")}
           <input type="number" class="oct" min="1" max="6" step="1" value="${c.octave}" style="width:50px">
         </label>
+        ${durHtml}
         <span class="hint" style="margin:0; font-variant-numeric: tabular-nums">${buildChord(c.root, c.quality, c.octave).map(m => NOTE_NAMES[m % 12]).join(" ")}</span>
         <button class="rnd add" title="${T("add_chord")}" aria-label="${T("add_chord")}">+</button>
         ${i === 0 ? "" : `<button class="rnd del" title="${T("delete_title")}" aria-label="${T("delete_title")}">−</button>`}
@@ -507,8 +566,11 @@
       row.querySelector(".oct").addEventListener("change", (e) => {
         c.octave = Math.max(1, Math.min(6, +e.target.value || 4)); renderChordList(); renderChordNotes();
       });
+      row.querySelector(".dur")?.addEventListener("change", (e) => {
+        c.duration = +e.target.value; renderChordList();
+      });
       row.querySelector(".add").addEventListener("click", () => {
-        state.chords.splice(i + 1, 0, { root: 0, quality: "maj", octave: 4 });
+        state.chords.splice(i + 1, 0, { root: 0, quality: "maj", octave: 4, duration: 1 });
         renderChordList(); renderChordNotes();
       });
       row.querySelector(".del")?.addEventListener("click", () => {
